@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#342151">
 <meta name="description" content="Lari merentasi Malaysia bersama Oyen. Main 10 stage dan mod Klasik, selesaikan misi harian dan lawan Si Tompok di Putrajaya.">
 <title>Lari Oyen! 1.3.0 · Misi Si Oyen | PixelKarya</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://lari-oyen-skor.reliableglobe33.chatgpt.site; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src data: 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://lari-oyen-skor.reliableglobe33.chatgpt.site; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; media-src data: 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23352040' d='M2 2h6v3h4v3h8V5h4V2h6v24h-5v4H7v-4H2z'/%3E%3Cpath fill='%23ff9426' d='M4 5h2v3h5v2h10V8h5V5h2v19h-5v4H9v-4H4z'/%3E%3Cpath fill='%23332141' d='M8 14h4v6H8zM20 14h4v6h-4zM14 21h4v3h-4z'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -588,7 +588,7 @@ button.px:focus-visible{filter:brightness(1.36)}
  <div class="flow"><p>Sumbangan sukarela untuk pembangunan game. Kau boleh bermain dan membuka semua ganjaran secara percuma.</p>
   <img id="supportQR" hidden alt="Kod QR sumbangan PixelKarya">
   <p id="supportInfo" role="status" class="tip">Memuatkan kod QR…</p>
-  <a href="../#sumbangan" target="_blank" rel="noopener" style="display:block;color:#ffde83;font-weight:700;margin:14px auto">Lihat QR di laman PixelKarya ↗</a>
+  <a id="saveSupportQR" href="../klinik-z/media/sumbangan.png" download="PixelKarya-QR-Sumbangan.png" style="display:block;color:#ffde83;font-weight:700;margin:14px auto;text-align:center">Simpan gambar QR</a>
   <button id="doneSup" class="flatButton buy">Kembali ke misi</button>
  </div></dialog>
 <dialog id="poster" class="sheet" aria-labelledby="posterTitle"><header><h2 id="posterTitle">Kongsi pencapaian</h2><button class="px icon" id="closePoster" aria-label="Tutup kad"><span data-art="close"></span></button></header>
@@ -1919,15 +1919,13 @@ $('closeQ').onclick=()=>$('quests').close();
 $('give').onclick=async()=>{
  $('support').showModal();
  const pic=$('supportQR'),info=$('supportInfo');
- if(pic.naturalWidth>0)return;
+ if(!pic.hidden&&pic.naturalWidth>0)return;
+ info.textContent='Memuatkan kod QR…';
  try{
-  const r=await fetch('../',{credentials:'omit'});
-  if(!r.ok)throw Error('portfolio');
-  const found=(await r.text()).match(/id="donation-qr"\s+src="(data:image\/png;base64,[A-Za-z0-9+\/=]+)"/);
-  if(!found)throw Error('qr');
-  pic.src=found[1];await pic.decode();pic.hidden=false;
-  info.textContent='Imbas atau ambil tangkap layar QR ini. Semak nama penerima dan jumlah dalam aplikasi pembayaran sebelum mengesahkan.';
- }catch{info.textContent='Kod QR tidak dapat dimuatkan. Gunakan pautan laman PixelKarya di bawah.'}
+  pic.src=$('saveSupportQR').href;
+  await pic.decode();pic.hidden=false;
+  info.textContent='Imbas atau simpan gambar QR ini. Semak nama penerima dan jumlah dalam aplikasi pembayaran sebelum mengesahkan.';
+ }catch{info.textContent='Kod QR tidak dapat dimuatkan. Semak sambungan internet dan cuba lagi.'}
 };
 $('closeSup').onclick=$('doneSup').onclick=()=>$('support').close();
 $('closePoster').onclick=()=>$('poster').close();
