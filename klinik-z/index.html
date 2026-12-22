@@ -543,6 +543,87 @@ input:focus,select:focus{outline:none;border-color:var(--acid)}
  .panel{gap:5px}
 }
 
+/* Syif Terakhir 2.1 */
+.supportBtn,.goreToggle,.pausePrefs,.qrPicture span,.recipient{display:flex;align-items:center;justify-content:center}
+.supportBtn,.goreToggle{gap:.46em;letter-spacing:.048em;font-size:clamp(15px,2.5vh,23px);border-radius:5px}
+.supportBtn{height:var(--small);border:1px solid #ef927f70;color:#ffd5bb;background:linear-gradient(#3e1f29ee,#211419ee);padding:0 .85em}
+.supportBtn svg{color:#ff796f}
+.goreToggle{height:clamp(27px,4.2vh,42px);font-size:clamp(13px,2vh,17px);padding:0 .7em;border:1px solid #486371;background:#051522db;color:#adbac2}
+.goreToggle.on{color:#ffc4ad;border-color:#9f514fcc;background:#28161de6}
+.goreToggle.on svg{color:#fd6856}
+.goreToggle svg{width:1em}
+.pausePrefs{gap:8px}
+.donatePanel .pane{overflow:auto}
+.donatePanel .resource{display:none}
+.donateWrap{margin:auto;display:grid;width:min(100%,1060px);grid-template-columns:min(41vw,84vh,490px) 1fr;align-items:center;gap:min(5vw,68px)}
+.qrPicture{display:flex;align-items:center;flex-direction:column;gap:1.2vh;width:100%;min-width:0}
+.qrPicture img{display:block;width:auto;max-width:100%;height:auto;max-height:68vh;border-radius:8px}
+.qrPicture span{font-size:clamp(15px,2.5vh,20px);gap:.5em;color:#ccdeeb}
+.giftCopy{display:grid;gap:clamp(10px,2vh,25px)}
+.giftCopy>small{color:#ff9d86}
+.giftCopy h2{color:#fff1da;font-size:clamp(30px,5.6vh,54px)}
+.giftCopy p{line-height:1.5}
+.recipient{background:linear-gradient(90deg,#482832ca,transparent);border-left:3px solid #ff7165;align-items:flex-start;flex-direction:column;gap:.38em;padding:.85em 1em}
+.recipient small{color:#ffa48d;font-size:.87em}
+.recipient strong{font-size:clamp(21px,3.6vh,33px)}
+.giftCopy .freeNote{font-size:.94em;color:#b6c6ce}
+#downloadQR{text-decoration:none;width:100%;cursor:pointer}
+#qrZoom{position:fixed;inset:0;background:#030a12fa;display:grid;place-items:center;z-index:9}
+#qrZoom img{max-height:98vh;max-width:100vw;width:auto;height:auto;cursor:zoom-out}
+#qrZoom button{position:absolute;right:var(--side);top:var(--up);height:var(--small);font-size:clamp(16px,2.2vh,23px);padding:0 .75em}
+@media(orientation:landscape) and (max-height:560px){
+ .giftCopy{gap:clamp(6px,1.7vh,10px)}
+ .giftCopy>small{display:none}
+ .giftCopy h2{font-size:clamp(25px,6.2vh,33px)}
+ .giftCopy p{line-height:1.31}
+ .recipient{padding:.53em 1em;gap:.16em}
+ .donateWrap{gap:4vw;grid-template-columns:min(39vw,75vh) 1fr}
+ #downloadQR{height:clamp(38px,10vh,50px);font-size:20px}
+ .qrPicture img{max-height:64vh}
+ #qrZoom button{right:1.5vw;top:2vh}
+}
+@media(max-aspect-ratio:6/5){
+ .donateWrap{display:flex;gap:2.3vh;flex-direction:column;max-width:560px;margin:auto}
+ .giftCopy{gap:1.4vh}
+ .giftCopy>small{display:none}
+ .qrPicture img{max-height:35vh}
+ .giftCopy h2{font-size:clamp(27px,4.3vh,37px)}
+ .giftCopy p{font-size:clamp(14px,1.85vh,17px);line-height:1.35}
+ .recipient{padding:.62em 1em}
+ .homebar{align-items:flex-start}
+ .homebar .utility{position:relative}
+ .supportBtn{position:absolute;right:0;top:calc(100% + 8px);height:clamp(34px,4.8vh,46px);font-size:clamp(14px,2vh,19px)}
+ .credits{font-size:clamp(10px,2.86vw,16px);justify-content:space-between;gap:.45em}
+ .credits .goreToggle{font-size:clamp(12px,3.1vw,17px);padding:0 .48em}
+ .credits small{margin-left:0}
+ #qrZoom button{top:auto;bottom:var(--down);right:auto}
+}
+@media(max-width:379px) and (orientation:portrait){.credits small{display:none}}
+@media(max-width:700px) and (orientation:landscape){.credits span{display:none}.supportBtn{font-size:14px}}
+@media(max-height:360px) and (orientation:landscape){.giftCopy>p:first-of-type{display:none}}
+
+
+/* Cahaya ambulans dan kabus bergerak perlahan di halaman utama. */
+@media(prefers-reduced-motion:no-preference){
+ main[data-page=home] #scene:after,main[data-page=home] #scene:before{content:"";position:absolute;inset:0;pointer-events:none}
+ main[data-page=home] #scene:after{background:radial-gradient(ellipse at 94% 23%,#ff3226b0,transparent 27%),radial-gradient(ellipse at 58% 18%,#ff11115e,transparent 12%);mix-blend-mode:screen;animation:sirens 4.6s ease-in-out infinite}
+ main[data-page=home] #scene:before{z-index:1;inset:0 -13%;background:radial-gradient(ellipse 35% 10% at 57% 81%,#9de8f731,transparent),radial-gradient(ellipse 35% 6% at 65% 85%,#9edae629,transparent);animation:mistMove 16s ease-in-out infinite alternate}
+ @keyframes sirens{0%,36%,75%,100%{opacity:.08}15%,55%{opacity:.6}}
+ @keyframes mistMove{0%{transform:translateX(-8%)}100%{transform:translateX(8%)}}
+}
+.pausePrefs{flex:none}
+.dTop small{line-height:1.15}
+#downloadQR{text-transform:uppercase}
+#ui .supportBtn+.iconbtn{color:#ffdf79}
+@media(orientation:portrait) and (max-width:480px){
+ .dialog .dTop{gap:9px}
+ .dialog .dTop .goreToggle{font-size:13px;height:32px}
+ .dialog .dTop small{letter-spacing:.065em}
+ .dialog .dTop .iconbtn{width:36px;height:36px}
+ .donatePanel .pane{padding-bottom:7px}
+}
+
+
 #art{background-image:url('media/image-1.png')}
 .face{background-image:url('media/image-2.png')}
 </style>
@@ -562,6 +643,7 @@ input:focus,select:focus{outline:none;border-color:var(--acid)}
 <div id="hurt"></div>
 </section>
 <section id="ui"></section>
+<template id="donation"><img src="media/sumbangan.png" alt="Kod QR sumbangan GXBank untuk Nazrul Asyraf Bin Rozi" width="1280" height="1120"></template>
 <div id="toast" role="status"></div>
 <section id="intro">
 <video playsinline webkit-playsinline preload="auto" disablePictureInPicture id="film" poster="media/image-1.webp" src="../assets/tiger-impact.mp4"></video>
@@ -572,17 +654,20 @@ input:focus,select:focus{outline:none;border-color:var(--acid)}
 <template id="policy"><h2>Tentang Klinik Z</h2>
 <p><b>Klinik Z — Syif Terakhir</b> ialah permainan aksi pemain tunggal keluaran PixelKarya, studio permainan indie Malaysia. Pilih seorang daripada empat watak dan lalui 15 stage di Klinik Kesihatan Seri Damai. Gunakan lima serpihan penawar untuk menentang Induk K-Z atau cuba bertahan dalam mod Tanpa Henti. Tempat, virus dan peristiwa ini ialah rekaan.</p>
 <h2>Data yang disimpan</h2>
-<p>Versi 2.0.0 boleh dimainkan di luar talian tanpa akaun. Permainan menyimpan watak, zon, stage, bilangan serpihan, koin, senjata, naik taraf, tetapan bunyi, status salinan 1.0 dan rekod permainan dalam storan setempat aplikasi atau pelayar. Jika kau menggunakan Simpanan 1.0, nilai yang kau isikan disimpan pada peranti ini.</p>
-<p>Permainan tidak menghantar maklumat pemain kepada PixelKarya atau pelayan lain. Tiada iklan, penjejak, analitik, pembelian wang sebenar atau penyegerakan awan. Koin hanya digunakan dalam permainan. Permainan tidak memerlukan akses kepada lokasi, kamera, mikrofon atau kenalan.</p>
+<p>Versi 2.1.0 tidak memerlukan akaun. Aplikasi Android dan fail HTML kendiri boleh dimainkan tanpa internet. Permainan menyimpan watak, zon, stage, bilangan serpihan, koin, senjata, naik taraf, tetapan bunyi dan gore, status salinan 1.0 dan rekod permainan dalam storan setempat aplikasi atau pelayar. Jika kau menggunakan Simpanan 1.0, nilai yang kau isikan disimpan pada peranti ini.</p>
+<p>Kod permainan tidak menghantar kemajuan, skor atau nama samaran ke pelayan. Versi web dimuatkan melalui GitHub Pages dan melibatkan permintaan fail kepada hos laman. Tiada iklan, penjejak, analitik, pembelian wang sebenar atau penyegerakan awan. Koin hanya digunakan dalam permainan. Permainan tidak memerlukan akses kepada lokasi, kamera, mikrofon atau kenalan.</p>
 <h2>Nama samaran dan papan kedudukan</h2>
 <p>Mod Tanpa Henti menyimpan nama samaran, watak, jumlah zombie, tempoh bertahan dan skor. Sesi berakhir apabila watak tewas atau apabila kau memilih untuk menyimpan skor melalui menu jeda. Rekod ini boleh dilihat oleh sesiapa yang menggunakan salinan permainan tersebut. Gunakan nama samaran dan elakkan nama penuh atau nombor telefon.</p>
 <p>Kod skor mengandungi nama samaran, watak, jumlah zombie dan tempoh bertahan. Apabila kau menekan Salin Kod, kod diletakkan pada papan klip peranti. Hanya kau yang menentukan sama ada mahu menghantarnya kepada orang lain. Rekod yang diimport melalui Kod Rakan disimpan pada peranti penerima dan tidak disahkan oleh pelayan.</p>
+<h2>Sumbangan sukarela</h2>
+<p>Butang Sumbangan memaparkan QR GXBank yang disediakan oleh PixelKarya. Kau boleh menyimpan gambar QR atas pilihan sendiri. Sebarang sumbangan dibuat dalam aplikasi bank atau e-dompet pilihan kau. Semak nama penerima, Nazrul Asyraf Bin Rozi, sebelum mengesahkan.</p>
+<p>Permainan tidak memproses bayaran atau meminta butiran bank, PIN atau OTP. Penerima boleh melihat maklumat transaksi yang disediakan oleh bank. Sumbangan tidak membuka ciri khas atau memberi kelebihan dalam permainan.</p>
 <h2>Memadam kemajuan</h2>
-<p>Untuk memadam data versi Android, buka Tetapan, pilih Aplikasi, cari Klinik Z 2.0 dan padam storannya. Kau juga boleh menyahpasang aplikasi tersebut. Dalam pelayar, padam data laman bagi fail permainan berkenaan. Simpanan Android dan pelayar berasingan. Salinan lain, termasuk rekod yang telah kau kongsi, tidak dipadam dengan tindakan ini.</p>
+<p>Untuk memadam data versi Android, buka Tetapan, pilih Aplikasi, cari Klinik Z 2.1 dan padam storannya. Kau juga boleh menyahpasang aplikasi tersebut. Dalam pelayar, padam data laman bagi fail permainan berkenaan. Simpanan Android dan pelayar berasingan. Salinan lain, termasuk rekod yang telah kau kongsi, tidak dipadam dengan tindakan ini.</p>
 <p>Data boleh hilang jika storan disekat atau dibersihkan. PixelKarya tidak mempunyai salinan untuk memulihkan kemajuan kau.</p>
 <h2>Hubungi PixelKarya</h2>
 <p>Untuk pertanyaan tentang permainan atau privasi, hubungi <a href="mailto:nazrulasyrafrozi@gmail.com?subject=Klinik%20Z">nazrulasyrafrozi@gmail.com</a>. Jika kau menghantar e-mel, PixelKarya menerima alamat e-mel dan kandungan yang kau sertakan untuk menjawab pertanyaan. Elakkan berkongsi maklumat perubatan atau dokumen peribadi.</p>
-<p class="fine">PixelKarya · Malaysia · 21 Disember 2026</p>
+<p class="fine">PixelKarya · Malaysia · 22 Disember 2026</p>
 </template>
 <script>
 'use strict';
@@ -613,14 +698,14 @@ const enemyTypes=[
  {hp:35,speed:27,hit:12,r:7,gold:5},{hp:26,speed:64,hit:10,r:6,gold:6},
  {hp:57,speed:24,hit:13,r:7,gold:8},{hp:102,speed:21,hit:18,r:9,gold:10}
 ];
-const slot='my.pixelkarya.klinikz.v2',fresh=()=>({coins:0,gun:0,hero:0,weapons:[0,-1,-1,-1],traits:[0,0,0,0],pieces:0,progress:0,kills:0,best:Array(16).fill(0),sound:true,alias:'',board:[],cured:false,migrated:false});
+const slot='my.pixelkarya.klinikz.v2',fresh=()=>({coins:0,gun:0,hero:0,weapons:[0,-1,-1,-1],traits:[0,0,0,0],pieces:0,progress:0,kills:0,best:Array(16).fill(0),sound:true,gore:true,alias:'',board:[],cured:false,migrated:false});
 let save=fresh(),canSave=true,mode='home',stage=0,game=null,shopTab=0,returnTo='home',introOn=true,motion=!matchMedia('(prefers-reduced-motion:reduce)').matches;
 try {
  const old=JSON.parse(localStorage.getItem(slot))||JSON.parse(localStorage.getItem('my.pixelkarya.klinikz.v1'));
  if(old&&old.weapons?.length===4&&old.traits?.length===4){
    save=Object.assign(fresh(),old);
    for(const k of ['coins','gun','hero','kills','pieces','progress'])save[k]=Math.max(0,Math.floor(+save[k]||0));
-   save.hero%=4;save.gun%=4;save.pieces=Math.min(save.pieces,5);save.progress=save.pieces===5?0:save.progress%3;
+   save.gore=save.gore!==false;save.hero%=4;save.gun%=4;save.pieces=Math.min(save.pieces,5);save.progress=save.pieces===5?0:save.progress%3;
    save.weapons=save.weapons.map((x,i)=>clamp(x|0,i?-1:0,3));save.traits=save.traits.map(x=>clamp(x|0,0,3));
    if(save.weapons[save.gun]<0)save.gun=0;
    if(save.best?.length!==16){save.best=Array(16).fill(0);save.migrated=true}
@@ -727,9 +812,13 @@ function gun(i,x,y,angle=0,kick=0){
  C.restore()
 }
 function walkerLegs(step,a,b,c=ink){
- for(let i=-1;i<=1;i+=2){
- let dy=Math.round(Math.max(0,step*i*2)),x=Math.round(i*(3+step*1.6));
- R(x-3,-10,6,10-dy,c);R(x-2,-9,4,6-dy,a);R(x-1,-7,3,3-dy,b);R(x-2,-3-dy,6,3,c);R(x,-3-dy,3,1,'#57778a')
+ for(let side of [-1,1]){
+  const reach=Math.round(step*side*3.6),lift=Math.round(Math.max(0,-step*side)*2);
+  const hip=side*2,knee=hip+Math.round(reach*.55)+lift,boot=hip+reach;
+  R(hip-2,-10,5,5,c);R(Math.min(knee,hip)-2,-8,5+Math.abs(knee-hip),5-lift,c);
+  R(hip-1,-9,3,4,a);R(knee-2,-7,5,4,a);R(knee-1,-6,3,2,b);
+  R(Math.min(boot,knee)-2,-5-lift,5+Math.abs(boot-knee),4,c);R(boot-1,-5-lift,3,3,b);
+  R(boot-2,-3-lift,7,3,c);R(boot+1,-3-lift,3,1,'#57778a')
  }
 }
 function heroSprite(i,step){
@@ -782,8 +871,8 @@ function monsterSprite(k,step,boss=-1){
  R(-5,-16,12,6,ink);R(-6,-14,12,8,ink);R(-5,-14,10,7,rag);
  R(-5,-12,3,5,shade);R(-5,-14,4,1,pale);R(2,-12,2,4,'#62273a');R(-1,-9,4,2,'#34202a');
  if(big){R(-7,-15,14,8,ink);R(-6,-15,12,7,rag);R(-4,-12,9,5,shade);R(-2,-12,6,3,pale);R(2,-9,1,1,ink)}
- let n=step>0?1:0;
- R(3,-14,9,4,ink);R(4,-13,7,2,shade);R(10,-12,3,1,pale);
+ let n=Math.round(step*2);
+ R(3,-14-n,9,4,ink);R(4,-13-n,7,2,shade);R(10,-12-n,3,1,pale);
  // infected jaw
  R(-4,-23,11,10,ink);R(-3,-24,9,12,ink);R(-3,-22,9,8,shade);R(-1,-22,7,6,pale);R(-2,-23,7,2,pale);
  R(-5,-20,2,3,shade);R(-1,-18,4,3,shade);R(1,-16,6,3,ink);R(1,-16,5,1,'#6d2030');
@@ -808,7 +897,8 @@ function monsterSprite(k,step,boss=-1){
 }
 const sprites=new Map();
 function actorImage(a,human){
- const s=Math.sin(a.step), phase=a.moving?(s>.23?1:s<-.23?-1:0):0;
+ const gait=a.moving?Math.sin(a.step):a.boss===5&&motion?.65*Math.sin(a.age*3.3):0;
+ const phase=Math.round(gait*5)/5;
  const key=(human?'p':'e')+a.type+'/'+(a.boss??-1)+'/'+phase;
  if(!sprites.has(key)){
  const ctx=surface(36,36);
@@ -820,26 +910,324 @@ function actorImage(a,human){
 function actor(a,human=false){
  const big=a.boss!==undefined;
  const scale=big?(a.boss===5?2.26:1.95):human?1.08:a.type===3?1.27:a.type===1?.93:1;
- C.save();C.translate(Math.round(a.x),Math.round(a.y));oval(0,0,9*scale,3.4*scale,'#030810ac');
+ const x=Math.round(a.x*2)/2,y=Math.round(a.y*2)/2;
+ const idle=motion&&!a.moving?.67*Math.sin((a.age??game.time)*3.15):0;
+ const tilt=motion?(human?(a.dash>0?.19:a.moving?.041:0):a.charge>0?.23:a.warn>0?-.095:Math.sin(a.step)*.065+.038):0;
+ C.save();C.translate(x,y);oval(0,1,12*scale,4*scale,'#02061766');oval(0,0,8*scale,2.75*scale,'#030810bd');
  if(human){
  if(a.inv>.1&&a.dash<=0&&Math.floor(a.inv*13)%2)C.globalAlpha=.62;
  if(a.effect>0){const col=heroes[a.type].tint;glow(0,-11,26,col,.24);oval(0,-12,17,19,col+'c0',1)}
  oval(0,0,12,5,'#78fcea',1);
  if(a.dash>0){for(let i=1;i<5;i++){R(-a.dir.x*i*5-3,-14-a.dir.y*i*5,6,2,'#9afcedaa')}}
  }else if(big){oval(0,1,18,7,'#ff484e',1.4);glow(0,-12,35,'#ff3339',.15)}
- C.save();C.scale(scale*a.face,scale);C.drawImage(actorImage(a,human),-16,-32);C.restore();
+ C.save();C.translate(0,idle);
+ C.scale(scale*a.face,scale);
+ C.rotate(tilt);
+ if(!human&&a.age<.26&&motion){C.globalAlpha=.45+a.age*2;C.translate(0,4*(1-a.age/.26))}
+ if(human&&a.recoil>0&&motion)C.translate(-a.recoil*19,0);
+ C.drawImage(actorImage(a,human),-16,-32);
+ if(!human&&save.gore&&a.hp<a.max*.68){
+  R(-3,-14,4,5,'#6f1229');R(-2,-13,3,2,'#ef6361');R(-1,-10,2,4,'#b42239');R(3,-16,2,4,'#811427')
+ }
+ C.restore();
  if(human){
  const angle=a.aim, len=[11,15,19,21][game.gun];
- gun(game.gun,1*a.face,-13,angle,a.recoil>0?1:0);
+ gun(game.gun,1*a.face,-13+idle,angle,Math.round(2.6*a.recoil/.059));
  R(a.face*1-1,-13,3,3,'#f6ad72');
- if(a.recoil>0){const x=Math.cos(angle)*len+a.face,y=-13+Math.sin(angle)*len;glow(x,y,14,game.gun===3?'#4bf8dd':'#ffd662',.65);R(x-2,y-2,5,4,'#fffac7');R(x-1,y-4,2,8,'#ffffcf')}
+ if(a.recoil>0){const x=Math.cos(angle)*len+a.face,y=-13+Math.sin(angle)*len;glow(x,y,14,game.gun===3?'#4bf8dd':'#ffd662',.65);R(x-2,y-2,5,4,'#fffac7');R(x-1,y-4,2,8,'#ffffcf');C.save();C.translate(x,y);C.rotate(angle);R(0,-1,6,2,'#fff3ab');R(0,-.5,9,1,'#fffdf4');C.restore()}
  R(-3,-38,7,1,'#bfff38');R(-2,-37,5,1,'#bfff38');R(-1,-36,3,1,'#bfff38');R(0,-35,1,1,'#bfff38')
  }else{
- if(a.boss===5&&game.shield){oval(0,-23,32,34,'#5dbeed36');oval(0,-23,32,34,'#91f6ff',1.5)}
+ if(a.boss===5&&game.shield){glow(0,-21,46,"#36cde8",.29);oval(0,-23,32,34,'#5dbeed36');oval(0,-23,32,34,'#91f6ff',1.5)}
  if(!a.flash)glow(3*a.face*scale,-18*scale,4*scale,big?'#ff513c':'#dfff42',.27);
  if(!big&&a.hp<a.max){R(-8,-29*scale,16,3,ink);R(-7,1-29*scale,14*a.hp/a.max,1,'#ff6764')}
  }
  C.restore()
+}
+
+// Klinik selepas tengah malam. Lapisan statik berasingan daripada pelakon dan objektif.
+const styles=[
+ ['#183842','#345663','#87e5e4','#167c8b','01'],
+ ['#163732','#405d50','#a4efce','#367e65','02'],
+ ['#393337','#6a5550','#ffc193','#925041','03'],
+ ['#222640','#484765','#bcb7ff','#574c85','04'],
+ ['#103438','#345058','#6eddd4','#146962','05'],
+ ['#291b2c','#443242','#f79ea3','#7d3048','KZ']
+];
+function seeded(n){return ()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296)}
+function taper(x,y,w,h,from,to){
+ let g=C.createLinearGradient(x,y,x,y+h);g.addColorStop(0,from);g.addColorStop(1,to);C.fillStyle=g;C.fillRect(x,y,w,h)
+}
+function tiles(r,roll){
+ let {w,h,top,index:i}=r,cx=w>>1,[dark,mid,light,accent,code]=styles[i];
+ const step=24,th=22;
+ R(0,0,w,h,dark);
+ for(let y=top-1;y<h;y+=th)for(let x=cx-12-step*Math.ceil(cx/step);x<w;x+=step){
+  R(x,y,step-1,th-1,mid);R(x,y,step-1,th-1,dark+'8a');
+  R(x+1,y+1,step-2,1,'#e4f2fa13');R(x+1,y+1,1,th-2,'#b7e2f719');
+  R(x,y,step-1,th-1,roll()<.48?'#b5dcf907':'#06152c16');
+  if(roll()<.16){R(x+4,y+6,9,1,'#beeeff14');R(x+2,y+7,4,1,'#b4edeb0f')}
+  if(roll()<.036){for(let j=0;j<6;j++)R(x+j*3,y+Math.sin(j)*1.6+4+j*1.8,4,1,'#02132255')}
+ }
+ taper(0,top,w,55,'#030b18aa','#04152900');
+ R(cx-35,top,70,h-top,light+'09');
+ for(let d of [-1,1]){
+  let x=cx+d*35;
+  R(x,top,2,h,light+'49');R(x-3*d,top,1,h,light+'29');
+  for(let y=top+6;y<h-10;y+=14)R(x+4*d,y,1,5,light+'36');
+  for(let y=top+30;y<h-18;y+=53)for(let j=0;j<8;j++)R(cx+j*d,y+j*.6,2,2,light+'39');
+  const edge=d<0?11:w-15;
+  R(edge,top,4,h-top,'#02101c99');R(edge+(d<0?3:0),top,1,h-top,light+'6b');
+  for(let y=top+20;y<h-15;y+=40)R(edge+1,y,2,8,accent);
+ }
+ for(let x of [w*.12,w*.88]){
+  let y=h-21;
+  R(x-11,y-4,22,8,'#0b1e2a');R(x-11,y+4,22,1,light+'55');
+  for(let j=0;j<9;j++)R(x-9+j*2,y-3,1,6,'#2e4350')
+ }
+ for(let d of [0,1]){
+  const x=d?w-50:19;
+  for(let y of [top+8,h-39]){
+   C.save();C.globalAlpha=.34;
+   R(x,y,26,1,light);R(x,y+12,26,1,light);label(code,x+13,y+3,light);R(x+2,y+4,1,5,light);R(x+23,y+4,1,5,light);
+   C.restore()
+  }
+ }
+ for(let n=0;n<5;n++){
+  let x=(n%2?.73:.18)*w+roll()*23,y=top+12+roll()*(h-top-20);
+  C.save();C.translate(x,y);C.rotate(roll()*1.4-.7);
+  R(-3,-3,7,9,'#04101755');R(-3,-4,6,8,'#9eb0a8a8');R(-2,-3,4,1,'#355361');R(-2,-1,3,1,'#4a4949');R(-2,1,4,1,'#455665');C.restore()
+ }
+}
+function stain(x,y,r,roll){
+ const dark='#4a1124bb',wet='#861d30bf';
+ for(let i=0;i<15;i++){
+  const a=roll()*tau,k=roll()**2*r*1.4;
+  R(x+Math.cos(a)*k-r*.4,y+Math.sin(a)*k*.68-r*.18,1+roll()*r*.9,1+roll()*r*.44,i<8?dark:wet)
+ }
+ for(let j=0;j<16;j++){
+  const a=roll()*tau,v=roll()*r*2.2;
+  R(x+Math.cos(a)*v,y+Math.sin(a)*v*.6,1+roll()*2,roll()*2+.5,j%3?dark:'#b0283bd1')
+ }
+ R(x-2,y-1,5,1,'#cd364191')
+}
+function handPrint(x,y,s){
+ C.save();C.translate(x,y);C.scale(s,Math.abs(s));
+ R(-2,0,5,5,'#7a1324');R(-1,3,2,5,'#911b2b');R(2,2,1,9,'#63132bb0');
+ for(let i=0;i<4;i++)R(i*2-3,-4+(i%3?0:2),1,6,'#801522');
+ R(-4,1,3,2,'#ad2632');R(-5,-1,2,2,'#961728');C.restore()
+}
+function decorate(r){
+ const {w,h,top,index:i,boxes}=r,cx=w>>1,[dark,mid,light,accent]=styles[i],
+ roll=seeded(4711+i*128+sub*169);
+ r.grime=surface(w,h);r.shine=surface(w,h);r.panes=r.panes||[];
+ using(r.floor,()=>{
+  for(let b of boxes){
+   let x=b.x-7,y=b.y-6,W=b.w+14,H=b.h+12;
+   R(x,y,W,H,'#000b162c');
+   for(let dx of [x,x+W])for(let dy of [y,y+H]){
+    R(dx===x?dx:dx-6,dy,7,1,light+'7e');R(dx,dy===y?dy:dy-4,1,5,light+'70')
+   }
+   for(let q=0;q<5;q++)R(b.x-2+q,b.y+b.h-3+q,b.w+5-q,4,'#020a1754');
+  }
+  for(let s of [-1,1]){
+   const x=cx+33*s;
+   R(x-6,16,12,13,ink);R(x-5,17,10,11,'#325162');R(x-4,18,8,5,'#051f29');
+   R(x-2,25,4,1,'#e7d29b');R(x-7,30,14,1,'#14283288');
+   R(x-3,19,6,1,light);
+   R(cx+s*22,11,1,31,'#8baeb8');
+   let side=s<0?13:w-22;
+   for(let y=top+37;y<h-36;y+=84){
+    R(side,y,9,17,ink);R(side+1,y+1,7,14,'#476472');R(side+2,y+2,5,12,'#172d39');
+    for(let j=0;j<5;j++)R(side+2,y+3+j*2,4,1,'#58818b')
+   }
+  }
+  for(let p of r.panes){
+   for(let j=0;j<8;j++){let a=roll()*(p.w-4);R(p.x+a,p.y+3,1,6+roll()*11,light+'1f')}
+  }
+  // Floor reflections are painted into a texture once.
+  const xs=w>370?[.17,.83]:[.20,.8];
+  for(let f of xs){
+   let x=w*f;glow(x,top+39,100,light,.15);
+   for(let j=0;j<60;j++)R(x-16+roll()*24,top+2+roll()*70,roll()*17,1,light+'16')
+  }
+  R(0,h-6,w,1,'#436277');taper(0,h-26,w,21,'#00071900','#0009175c')
+ });
+ using(r.shine,()=>{
+  for(let x of [w*.18,w*.82]){
+   C.save();C.translate(x,top);C.transform(1,0,x<cx?.39:-.39,1,0,0);
+   taper(-26,0,51,148,light+'29',light+'00');
+   for(let j=-25;j<24;j+=7)taper(j,0,3,118,light+'14',light+'00');
+   C.restore()
+  }
+  for(let x of [9,w-10])glow(x,top+(h-top)*.5,68,'#ff273b',.19)
+ });
+ using(r.grime,()=>{
+  const q=boxes[(i+sub)%boxes.length];
+  const s=q.x<w*.5?1:-1,x=q.x+q.w*.6,y=q.y+q.h+9;
+  stain(x,y,14,roll);
+  for(let j=0;j<38;j++){
+   const a=x+j*s*1.6,b=y+Math.sin(j*.083)*9;
+   R(a,b+roll()*5,roll()*6,1+roll()*2,'#72102687');
+   if(j<26)R(a,b-3+roll()*2,3,1,'#560d25a2')
+  }
+  handPrint(cx+14,29,-1);handPrint(cx-48,23,1);
+  for(let j=0;j<9;j++){
+   let u=cx-11-j*3+3*(j%2),v=top+7+j*6;
+   R(u,v,3,3,'#6c132987');R(u,v+4,3,1,'#6c1329a2')
+  }
+  stain(w*.84,top+(h-top)*.54,9,roll);stain(w*.08,top+(h-top)*.58,8,roll);
+  if(i>=3){stain(cx+33,h*.77,8,roll);stain(w*.34,top+15,9,roll)}
+ })
+}
+function nightRoom(G){
+ const {room:r,p}=G,{w,h,top,index:i}=r,t=motion?G.time:0,cx=w>>1,c=styles[i][2];
+ if(save.gore)C.drawImage(r.grime.canvas,0,0);
+ const timing=(t+G.z*1.9+G.sub)%14;
+ const dim=motion&&timing>8&&timing<10.8?Math.sin((timing-8)*Math.PI/2.8):0;
+ if(dim>0){C.save();C.globalAlpha=dim*.24;R(0,0,w,h,'#000813');C.restore()}
+ C.save();C.globalAlpha=(.79+.15*Math.sin(t*.86))*(1-.82*dim);
+ C.drawImage(r.shine.canvas,0,0);C.restore();
+ // Behind the reinforced door, a face briefly comes into view.
+ const phase=(t+4+i*1.35)%12;
+ if(phase>4&&phase<9){
+  const side=(G.sub+i)%2? -10:11,x=cx+side;
+  C.save();C.beginPath();C.rect(x-6,15,11,11);C.clip();
+  const dy=motion?Math.max(0,Math.abs(phase-6.5)-1.3)*8:0;
+  C.translate(x,Math.round(18+dy));R(-4,-2,7,7,'#06101a');R(-3,3,5,4,'#080c16');R(-6,6,12,4,'#070d16');
+  if(phase>4.8&&phase<8.4){R(-3,1,2,1,'#ff6834');R(1,1,2,1,'#ff6538');glow(0,1,6,'#ff3342',.38)}
+  C.restore()
+ }
+ for(let s of [-1,1]){
+  let x=cx+33*s;
+  R(x-3,21,6,1,'#315e68');R(x-3+Math.floor((t*5)%6),20,1,3,'#a3fff6');
+  const g=.24+.19*Math.sin(t*2.7+s);
+  glow(cx+s*30,6,39,'#ff3845',g);glow(cx+s*17,top,21,'#ea3046',g*.47);
+ }
+ for(const [idx,b] of r.panes.entries()){
+  for(let j=0;j<4;j++){
+   const X=b.x+3+((idx*11+j*17)%(b.w-6)),Y=b.y+1+((j*6+t*(13+j*2))%14);
+   R(X,Y,1,3,'#aae7fb52')
+  }
+ }
+ // Hero light cone and dust
+ const a=p.aim;
+ C.save();C.translate(p.x,p.y-9);C.rotate(a);
+ C.beginPath();C.moveTo(0,0);C.lineTo(113,-36);C.lineTo(113,36);C.closePath();C.clip();
+ glow(0,0,119,'#ffefa8',.19);C.restore();
+ glow(p.x,p.y-9,48,'#aaffeb',.081);
+ for(let j=0;j<24;j++){
+  let xx=((j*71+Math.sin(j*4+t*.35)*8+w)%w),yy=top+(h-top)*((j*.373+t*.012)%1);
+  R(xx,yy,1,1,'#e2f7ef43')
+ }
+ for(let q of G.droplets)R(q.x,q.y,q.size,1,'#83152ac9');
+ for(let q of G.remains){
+  const v=Math.min(1,q.life/2);C.save();C.globalAlpha=v;
+  C.translate(q.x,q.y);C.rotate(q.angle);C.scale(q.sign,1);C.drawImage(q.img,-27,-15);C.restore()
+ }
+}
+function wardProps(b){
+ const {w,h,obj}=b,t=motion?game.time:0,ix=b.x/14;
+ if(obj==='seat'){
+  R(1,9,w-2,1,'#8cc5ce');R(3,10,w-6,1,'#162f46');
+  for(let x=0;x<w-7;x+=12){R(x+1,-4,8,1,'#84d9e8');R(x+2,-1,7,1,'#32789a');R(x+1,5,9,1,'#57b9d9')}
+  if(b.x<game.room.w/2){R(15,2,6,6,'#ced8c9');R(16,3,4,1,'#2d6780');R(16,5,3,1,'#6795a6')}
+  else if(save.gore){R(7,-3,2,8,'#892b37');R(6,-1,4,2,'#4d1027');R(6,6,4,1,'#a62d3b')}
+ }
+ if(obj==='shelf'){
+  R(0,9,w,1,'#80bbad');R(1,11,w-2,2,'#152b34');R(2,11,11,1,'#405254');
+  R(w-12,-15,11,7,ink);R(w-11,-14,9,5,'#1b665d');cross(w-6,-12,'#b3ffc9',.72);
+  for(let j=0;j<3;j++)R(w-9+2*j,-7,1,2,(j+Math.floor(t*2))%3?'#194137':'#aff292')
+ }
+ if(obj==='bed'){
+  let x=w-10;
+  R(x,-11,1,11,'#98b7b7');R(x-4,-13,15,11,ink);R(x-3,-12,13,9,'#27525b');R(x-2,-11,11,7,'#061f2a');
+  for(let i=0;i<10;i++){let y=[0,0,-1,-3,2,0,0,0,0,0][(i+Math.floor(t*8))%10];R(x-2+i,-7+Math.min(y,0),1,Math.abs(y)+1,'#71ffab')}
+  R(4,-16,1,14,'#c2d4d3');R(3,-17,7,1,'#a3c1ce');R(7,-15,6,9,ink);R(8,-14,4,7,'#bedede');R(8,-11,4,4,save.gore?'#a63546':'#59a4ba');R(9,-7,1,5,'#f5edcf')
+ }
+ if(obj==='screen'){
+  for(let j=2;j<w-1;j+=4){R(j,-9,1,15,'#8fbce635');R(j+1,-8,1,14,'#101a533e')}
+  if(save.gore)handPrint(w*.72,-3,.75)
+ }
+ if(obj==='tank'){
+  for(let k of [4,15]){
+   R(k+2,-7,4,7,'#21684c');R(k+3,-9,2,3,'#36663f');R(k+3,-6,1,1,'#ffda56');
+   for(let j=0;j<3;j++)R(k+2+j,3-((j*4+ix+t*(3+j*.67))%14),1,1,'#bdfdc9');
+   glow(k+4,-1,13,'#65ff66',.12+.065*Math.sin(ix+t*1.75))
+  }
+ }
+}
+
+// Blood effects have short lifetimes and a strict cap in endless mode.
+function mist(G,e,fatal=false){
+ if(!save.gore)return;
+ const full=e.boss!==undefined,N=fatal?(full?39:15):4,heading=Math.atan2(e.y-G.p.y,e.x-G.p.x);
+ const rng=seeded((e.x*121+e.y*53+G.time*92)|0);
+ for(let n=0;n<N;n++){
+  const a=heading+(rng()-.5)*(fatal?5:2),v=23+rng()*(fatal?70:41);
+  G.flecks.push({x:e.x,y:e.y,z:(full?21:12)+rng()*5,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.68,vz:rng()*(fatal?76:27),
+   s:1+rng()*(fatal?3:1),col:['#822040','#cb3040','#ff6253','#8a0d25'][n%4],chip:fatal&&n%6===0,rot:a})
+ }
+ if(G.flecks.length>100)G.flecks.splice(0,G.flecks.length-100);
+ if(!fatal)return;
+ const dst=surface(54,30);
+ using(dst,()=>{
+  stain(27,15,full?13:8,rng);
+  const x=23,y=13;
+  R(x,y,13,6,'#3b1422');R(x+3,y-1,9,4,'#75162a');
+  R(x+4,y+1,6,3,'#af2633');R(x+3,y-1,2,4,'#b59b7a');R(x+7,y,1,3,'#debd91');
+  R(x-6,y-1,6,5,'#465949');R(x-5,y,4,3,'#9caa80');R(x-4,y+1,2,1,ink);
+  R(x+10,y+5,5,1,'#cfc698');R(x+14,y+4,2,3,'#ead4af');R(x+16,y+3,3,2,'#b42d3a')
+ });
+ G.remains.push({img:dst.canvas,x:e.x,y:e.y,angle:(rng()-.5)*1.4,life:full?9:5.7,sign:e.x<G.p.x?-1:1});
+ if(G.remains.length>12)G.remains.shift();
+ if(G.time>G.lastCrunch){G.lastCrunch=G.time+.19;note(610,50,.119,.068,'noise');note(103,41,.14,.033,'triangle')}
+}
+function tickNight(G,dt){
+ for(let o of G.flecks){
+  o.x+=o.vx*dt;o.y+=o.vy*dt;o.vz-=390*dt;o.z+=o.vz*dt;o.rot+=dt*11;
+  if(o.z<=0&&o.y>G.room.top&&o.y<G.room.h-7)G.droplets.push({x:o.x,y:o.y,size:o.s,life:4})
+ }
+ G.flecks=G.flecks.filter(o=>o.z>0);
+ for(let key of ['remains','droplets']){
+  let pool=G[key];for(let q of pool)q.life-=dt;
+  while(pool.length&&(pool[0].life<=0||pool.length>88))pool.shift()
+ }
+ if(G.time>=G.whisper){
+  G.whisper=G.time+12;
+  note(158,63,.8,.024,'sawtooth');note(228,62,.9,.043,'noise');
+  note(121,32,.16,.047,'triangle',.74);note(108,33,.13,.026,'triangle',.99)
+ }
+ if(G.p.hp/G.p.max<.31&&G.time>=G.pulse&&!G.drop){
+  G.pulse=G.time+.87;note(92,35,.18,.08,'sine');note(79,29,.17,.055,'sine',.18)
+ }
+ const p=G.p;
+ for(let o of G.echoes)o.life-=dt;
+ while(G.echoes.length&&G.echoes[0].life<=0)G.echoes.shift();
+ if(p.dash>0&&G.time>=G.echoAt&&motion){
+  G.echoAt=G.time+.026;G.echoes.push({x:p.x,y:p.y,life:.18,face:p.face,img:actorImage(p,true)})
+ }
+ for(let q of G.husks){q.time+=dt;q.x+=dt*q.dx;q.y+=dt*q.dy;q.z+=dt*q.v;q.v-=264*dt}
+ G.husks=G.husks.filter(q=>q.z>0)
+}
+function ghostTrail(G){
+ for(let o of G.echoes){C.save();C.globalAlpha=Math.max(.01,o.life*1.85);C.translate(o.x,o.y);C.scale(o.face,1);C.drawImage(o.img,-16,-32);C.restore()}
+ for(let o of G.husks){
+  oval(o.x,o.y,1.5,1,'#030a18ae');R(o.x,o.y-o.z,1+Math.round((Math.sin(o.time*35)+1)),1,'#f2c277')
+ }
+}
+function airborne(G){
+ for(let o of G.flecks){
+  R(o.x,o.y-o.z,o.s,o.s*.79,o.col);
+  if(o.chip){R(o.x+2*Math.sin(o.rot),o.y-o.z-1,2,2,'#ffc194');R(o.x,o.y-o.z+2,2,1,'#6b1123')}
+ }
+ if(G.p.hp/G.p.max<.31&&motion&&!G.drop){
+  C.save();C.globalAlpha=.27+.12*Math.cos((G.time-G.pulse)*7.2);const {w,h}=G.room;
+  taper(0,0,w,h*.17,'#a31125','#9d0d2800');taper(0,h*.8,w,h*.2,'#890d2600','#c42039');C.restore()
+ }
+}
+function shell(G,p){
+ if(!motion||G.gun===3)return;
+ G.husks.push({x:p.x,y:p.y,z:13,dx:-p.face*(22+G.husks.length*4),dy:6,v:37,time:0})
 }
 
 function makeWorld(index,w,h){
@@ -848,6 +1236,7 @@ function makeWorld(index,w,h){
  let seed=387241+index+sub*500;
  const roll=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
  function windowPane(x,y,W,H){
+  (room.panes??=[]).push({x,y,w:W});
   R(x-2,y-2,W+4,H+5,'#0a1822');R(x-1,y-1,W+2,H+2,'#497080');R(x,y,W,H,'#102637');
   for(let k=2;k<W-1;k+=10){R(x+k,y+1,Math.min(8,W-k),H-2,'#1b434e');R(x+k+1,y+3,1,H/2,'#3a6a73')}
   for(let j=3;j<H;j+=5)R(x,y+j,W,1,'#071722');
@@ -890,30 +1279,10 @@ function makeWorld(index,w,h){
   let x=i?w-4:0;R(x,0,5,h,ink);R(x+1,4,2,h-8,z.accent);
   for(let y=60;y<h-20;y+=86){R(x-1,y,6,18,ink);R(x,y+1,4,16,'#587481');R(x+1,y+2,2,10,'#a2edec')}
  }
- for(let n of [.23,.77]){let x=Math.floor(n*w);R(x-21,1,42,5,'#112630');R(x-19,3,38,2,'#acedea');R(x-15,4,30,1,'#efffff');glow(x,5,31,z.color,.18)}
+ for(let n of [.17,.83]){let x=Math.floor(n*w);R(x-21,1,42,5,'#112630');R(x-19,3,38,2,'#acedea');R(x-15,4,30,1,'#efffff');glow(x,5,31,z.color,.18)}
  }
  using(floor,()=>{
-  R(0,0,w,h,z.tile);
-  // Cracked tiles, corridors and footprints
-  for(let x=cx-20*Math.ceil(cx/20);x<w;x+=20){
-   for(let y=top;y<h;y+=18){
-    R(x,y,20,1,'#08172468');R(x,y,1,18,'#08172470');R(x+1,y+1,19,1,'#bddcee21');R(x+1,y+2,1,15,'#b5d8d619');
-    R(x+1,y+1,19,17,roll()<.5?'#90c2cc0a':'#02132611');
-    if(roll()<.12){R(x+4,y+4,6,1,'#ccffff12');R(x+3,y+5,2,1,'#ccffff18')}
-    if(roll()<.043){for(let i=0;i<5;i++)R(x+8+Math.floor(roll()*3)-i*2,y+i*2,3,2,'#0a1f304a')}
-   }
-  }
-  for(let j of [-1,1]){
-   R(cx+32*j,top,2,h,'#8de3c031');R(cx+35*j,top,1,h,'#b0f4ce1d');
-   let xx=cx+13*j;R(xx,top+4,4,2,'#071a22');
-   for(let y=top+9;y<h-9;y+=44)for(let k=0;k<8;k++)R(cx+k*j*2,y+k,3,3,'#b4ddcb1a')
-  }
-  for(let i=0;i<12;i++){
-   let x=roll()*w,y=top+roll()*(h-top);
-   for(let j=0;j<13;j++){let r=roll()*16,a=roll()*tau;R(x+r*Math.cos(a),y+r*.54*Math.sin(a),1+roll()*5,1+roll()*3,'#731d3296')}
-   R(x,y,10,3,'#751e3688');R(x-6,y+2,13,2,'#8b283b88')
-  }
-  for(let i=0;i<32;i++){let x=roll()*w,y=top+roll()*(h-top);if(i%3){R(x,y,1+roll()*3,1,'#050f22a1');R(x-2,y+2,2,1,'#101624cc')}else{R(x,y,5,6,'#a3b8ad85');R(x+1,y+1,3,1,'#38484d9a');R(x+1,y+3,2,1,'#38484d9a')}}
+  tiles(room,roll);
   for(let i=0;i<2;i++){
    let x=i?w-11:3;
    R(x,top+1,9,h-top,'#070e2170');R(x-1,top+1,11,h-top,'#07132236');
@@ -921,18 +1290,16 @@ function makeWorld(index,w,h){
    R(x,dy-18,8,36,'#0e1723');R(x+1,dy-16,5,32,'#436173');R(x+2,dy-14,2,28,'#0a1f31');R(x+2,dy-3,2,6,'#f66462');lights.push({x:x+2,y:dy})
   }
   wall();
-  // Fluorescent light reflected on tile
-  for(let i of [.23,.77]){let x=i*w;glow(x,top+19,92,z.color,.11);for(let j=0;j<35;j++)R(x-18+roll()*26,top+roll()*65,roll()*14,1,'#9cefea12')}
   R(0,h-5,w,5,'#0b1b25');R(0,h-6,w,1,'#698492');striped(cx-26,h-5,52);
   for(let n of [.12,.88]){R(n*w-10,h-4,20,4,'#40616f');R(n*w-9,h-3,18,1,'#99efec')}
  });
  const tall=h>w;
  const patterns=[
- [[.24,.31],[.76,.31],[.24,.7],[.76,.7]],
- [[.25,.27],[.72,.36],[.28,.64],[.75,.73]],
+ [[.235,.285],[.765,.285],[.235,.715],[.765,.715]],
+ [[.25,.27],[.75,.34],[.25,.66],[.75,.73]],
  [[.27,.28],[.73,.28],[.27,.72],[.73,.72]],
- [[.22,.38],[.65,.23],[.35,.77],[.78,.62]],
- [[.27,.25],[.73,.25],[.27,.75],[.73,.75]]
+ [[.235,.34],[.72,.265],[.28,.735],[.765,.66]],
+ [[.265,.25],[.735,.25],[.265,.75],[.735,.75]]
  ];
  for(const [X,Y] of (index===5?[[.24,.24],[.76,.24],[.24,.74],[.76,.74]]:patterns[(index+sub*2)%5])){
   let bw=tall?37:52,bh=index===2?19:13;
@@ -946,7 +1313,7 @@ function makeWorld(index,w,h){
   let g=C.createRadialGradient(.5,.51,.2,.5,.5,.73);
   g.addColorStop(0,'#030e1a00');g.addColorStop(.6,'#020e1a1a');g.addColorStop(1,'#010412ac');C.fillStyle=g;C.fillRect(0,0,1,1);C.restore()
  });
- return room
+ decorate(room);return room
 }
 function furniture(b){
  const {x,y,w,h,obj}=b; C.save();C.translate(x,y);
@@ -961,7 +1328,7 @@ function furniture(b){
   for(let i=4;i<w-9;i+=6){R(i,-8,4,6,i%4?'#addc87':'#e98a57');R(i+1,-10,2,2,'#8f9eb1');R(i,-6,4,2,'#f2ebcf')}
   R(w-10,-12,9,9,ink);R(w-9,-11,7,7,'#4cdebb');R(w-7,-10,4,2,'#d0ffdd');R(w-7,-3,3,2,'#243540')
  }else if(obj==='bed'){
-  R(0,-3,w,h,ink);R(2,-2,w-4,15,'#72888e');R(2,-2,w-4,11,'#aec1c1');R(4,-1,8,9,'#e2e5d7');R(13,-2,w-15,13,'#548aa5');R(14,-2,w-16,2,'#80b7c9');R(14,0,2,10,'#9cbbc1');R(20,0,7,4,'#933746');R(22,3,8,2,'#6f344b');R(25,5,2,4,'#993747');
+  R(0,-3,w,h,ink);R(2,-2,w-4,15,'#72888e');R(2,-2,w-4,11,'#aec1c1');R(4,-1,8,9,'#e2e5d7');R(13,-2,w-15,13,'#548aa5');R(14,-2,w-16,2,'#80b7c9');R(14,0,2,10,'#9cbbc1');if(save.gore){R(20,0,7,4,'#933746');R(22,3,8,2,'#6f344b');R(25,5,2,4,'#993747')}
   for(let X of [0,w-3]){R(X,-6,3,22,ink);R(X+1,-5,1,18,'#c4d2c8');R(X-1,14,5,4,ink);R(X+1,15,2,1,'#74959b')}
   R(5,9,w-10,2,'#d0ddcf');R(6,11,w-11,1,'#344b61')
  }else if(obj==='screen'){
@@ -973,7 +1340,7 @@ function furniture(b){
   for(let i of [4,15]){R(i,-16,8,26,ink);R(i+1,-14,6,22,'#239774');R(i+2,-13,4,18,'#5be875');R(i+2,-10,1,11,'#c7ff8a');R(i,-15,8,3,'#517680');R(i,6,8,2,'#a7c3b9');glow(i+4,0,17,'#6dff75',.25)}
   striped(3,10,w-6)
  }
- C.restore()
+ wardProps(b);C.restore()
 }
 
 // Misi mengikut zon. Struktur setiap rekod ialah tajuk, jenis, bilangan, masa, sasaran zombie, arahan.
@@ -1287,10 +1654,10 @@ function startZone(){
  $('power').style.setProperty('--skill',hero.tint);$('bossbar').hidden=true;
  const ar=clamp($('field').clientWidth/Math.max(1,$('field').clientHeight-$('hud').offsetHeight),.51,2.35);
  const w=Math.round(360*Math.sqrt(ar)), h=Math.round(360/Math.sqrt(ar));
- arena.width=w;arena.height=h;screenCtx.imageSmoothingEnabled=false;
+ arena.width=w*2;arena.height=h*2;screenCtx.imageSmoothingEnabled=false;screenCtx.setTransform(2,0,0,2,0,0);
  const room=makeWorld(stage,w,h);
  const p={x:w/2,y:(h+room.top)/2,r:7,hp:m,max:m,face:1,type,step:0,aim:0,inv:1,delay:0,dash:0,dir:{x:0,y:-1},dashWait:0,powerWait:0,effect:0,recoil:0,flash:0};
- game={room,p,time:0,credit:0,down:0,sent:0,wave:1,spawnWait:1,monsters:[],shots:[],sparks:[],words:[],boss:null,bossWait:-1,drop:null,
+ game={room,p,flecks:[],droplets:[],remains:[],husks:[],echoes:[],echoAt:0,whisper:5.8-(stage*1.35)%12+(stage>=5?12:0),pulse:0,lastCrunch:0,time:0,credit:0,down:0,sent:0,wave:1,spawnWait:1,monsters:[],shots:[],sparks:[],words:[],boss:null,bossWait:-1,drop:null,
  items:[{x:Math.floor(w*.5),y:Math.round(room.top+24)},{x:Math.floor(w*.5),y:h-24}],mark:0,shake:0,tinge:0,tip:0,dead:false,step:0};
  initialiseRun(game);
  $('field').classList.toggle('survival',endless);
@@ -1334,7 +1701,7 @@ function wound(n,source){
   if(source&&!source.thorns){source.thorns=.45;hitMonster(source,23+game.lv*7)}
   return
  }
- p.hp=Math.max(0,p.hp-n);p.inv=.77;p.flash=.09;game.shake=motion?2.8:0;game.tinge=.28;burst(p.x,p.y-11,'#ef5253',7);sfx('hurt');
+ p.hp=Math.max(0,p.hp-n);p.inv=.77;p.flash=.09;game.shake=motion?2.8:0;game.tinge=.28;burst(p.x,p.y-11,save.gore?'#ef5253':'#f8bf86',7);sfx('hurt');
  addText(p.x,p.y-31,'-'+n,'#ff8880');
  if(!p.hp){game.dead=true;game.stop=.4;clearInput()}
 }
@@ -1375,13 +1742,13 @@ function hitMonster(e,n){
     notice('Perisai pulih · Cari penyuntik!',1.9,true);sfx('boss');return
   }
  }
- e.hp-=n;e.flash=.075;burst(e.x,e.y-13,'#c1554c',3);
+ e.hp-=n;e.flash=.065;mist(game,e,e.hp<=0);burst(e.x,e.y-13,save.gore?'#c1554c':'#ccd9c9',3);
  if(e.hp>0)return;
  const G=game,boss=e===G.boss;
  if(!boss&&!e.extra)G.down++;
  if(!boss){save.kills++;G.total++}
  reward(e.gold,e.x,e.y);burst(e.x,e.y-12,boss?'#e9ff72':'#efbf51',boss?30:8,65);
- using(G.room.floor,()=>{for(let i=0;i<15;i++){let a=rand(0,tau),r=rand(0,13);R(e.x+Math.cos(a)*r,e.y+Math.sin(a)*r*.6,rand(1,5),rand(1,3),'#6f1c3296')}});
+
  if(boss){
   G.danger=[];
   if(G.trueBoss){G.boss=null;G.monsters=[];G.shots=[];G.completed=true;$('bossbar').hidden=true;winZone();return}
@@ -1421,7 +1788,7 @@ function fire(p){
   const a=p.aim+delta*(i-(w.count-1)*.5);
   shot(p.x,p.y,a,w.speed,dmg,w.reach,false,G.gun===3)
  }
- p.recoil=.059;p.delay=w.delay/(p.effect>0&&p.type===3?2:1);sfx('gun')
+ shell(G,p);p.recoil=.059;p.delay=w.delay/(p.effect>0&&p.type===3?2:1);sfx('gun')
 }
 function updateShots(dt,slow){
  const {p,room,monsters}=game;
@@ -1499,7 +1866,7 @@ function updateEnemies(dt,slow){
    }
    let to=visible(e,p,room,e.r-.1)?p:e.next;
    const a=Math.atan2(to.y-e.y,to.x-e.x),v=e.speed*t;
-   move(e,Math.cos(a)*v,Math.sin(a)*v);e.step+=v*.32
+   move(e,Math.cos(a)*v,Math.sin(a)*v);e.step+=v*(boss?.145:.235)
   }
   for(let f of monsters){
    if(e===f||f.hp<1||boss)continue;
@@ -1513,14 +1880,14 @@ function updateEnemies(dt,slow){
 function updateGame(dt){
  const G=game,{p,room:r}=G,z=zones[stage],hero=heroes[p.type];
  if(G.dead){G.stop-=dt;if(G.stop<=0){sfx('lose');summary(false)}return}
- G.time+=dt;G.tip-=dt;if(G.tip<=0)$('notice').className='';
+ G.time+=dt;tickNight(G,dt);G.tip-=dt;if(G.tip<=0)$('notice').className='';
  for(let s of ['inv','flash','effect','powerWait','recoil','delay','dashWait'])p[s]=Math.max(0,p[s]-dt);
  for(let s of ['shake','tinge'])G[s]=Math.max(0,G[s]-dt*(s==='shake'?12:1));
  let v=playerInput(p);
  if(p.dash>0){p.dash-=dt;v=p.dir}else if(v.x||v.y){p.dir=v}
  const speed=p.dash>0?337:hero.speed*(p.type===3&&p.effect>0?1.34:1);
  p.moving=!!(v.x||v.y);
- if(p.moving){move(p,v.x*dt*speed,v.y*dt*speed);p.step+=dt*speed*.24;if(v.x)p.face=Math.sign(v.x);p.aim=Math.atan2(v.y,v.x)}
+ if(p.moving){move(p,v.x*dt*speed,v.y*dt*speed);p.step+=dt*speed*.20;if(v.x)p.face=Math.sign(v.x);p.aim=Math.atan2(v.y,v.x)}
  for(let q of G.items)if(p.hp<p.max&&!q.used&&dist(p,q)<15){
    let n=Math.min(p.max-p.hp,32);q.used=true;p.hp+=n;burst(q.x,q.y,'#5cffba',12);addText(q.x,q.y-21,'+'+n,'#85ffd2');sfx('power')
  }
@@ -1540,8 +1907,8 @@ function updateGame(dt){
 function renderGame(){
  const G=game,{room:r,p,boss:e,drop}=G;
  C=screenCtx;C.save();
- if(G.shake){let q=G.shake;C.translate(Math.floor(rand(-q,q)),Math.floor(rand(-q,q)))}
- C.drawImage(r.floor.canvas,0,0);missionDraw(G);
+ if(G.shake){R(0,0,r.w,r.h,ink);let q=G.shake;C.translate(Math.floor(rand(-q,q)),Math.floor(rand(-q,q)))}
+ C.drawImage(r.floor.canvas,0,0);nightRoom(G);missionDraw(G);ghostTrail(G);
  for(let l of r.lights)glow(l.x,l.y,21,'#ff4740',.19+.14*Math.cos(G.time*4.5));
  for(let q of G.items)if(!q.used){glow(q.x,q.y-5,15,'#ff4549',.22);medkit(q.x,q.y)}
  if(destination){oval(destination.x,destination.y,6,4,'#caff54',1);oval(destination.x,destination.y,2,1,'#caff54')}
@@ -1569,7 +1936,7 @@ function renderGame(){
  if(s.hostile){glow(x,y-8,10,'#adff39',.6);oval(x,y-8,4,4,'#152b28');oval(x,y-8,3,3,'#c3fc28');R(x-2,y-10,2,2,'#faff9e');oval(x,y,3,1,'#011924')}
  else{L(x,y-12,x-vx*.03,y-vy*.03-12,s.pierce?'#47ffe9':'#ffcd59',s.pierce?2:1);R(x-1,y-13,3,2,'#ffffdb')}
  }
- for(let o of G.sparks)R(o.x,o.y,o.s,o.s,o.c);
+ airborne(G);for(let o of G.sparks)R(o.x,o.y,o.s,o.s,o.c);
  for(let o of G.words){let x=clamp(o.x,12,r.w-12),y=Math.max(o.y,21);label(o.t,x+1,y+1,ink);label(o.t,x,y,o.color)}
  C.drawImage(r.vignette.canvas,0,0);if(p.type===1&&p.effect>0)R(0,0,r.w,r.h,'#359afa22');
  C.restore()
@@ -1802,7 +2169,47 @@ function bootIntro(){
  setTimeout(()=>{if(introOn&&film.paused&&!quiet&&!document.hidden&&film.style.display!=='none')$('beginIntro').hidden=false},1600)
 }
 
+function goreButton(){
+ return button('gore',ic('drop')+'Gore '+(save.gore?'aktif':'mati'),'goreToggle '+(save.gore?'on':''),'aria-pressed="'+save.gore+'" aria-label="Kesan darah dan gore"')
+}
+function toggleGore(el){
+ save.gore=!save.gore;persist();
+ if(game&&mode==='pause'){
+  game.flecks.length=0;game.remains.length=0;game.droplets.length=0;
+  renderGame()
+ }
+ el.outerHTML=goreButton();
+ toast(save.gore?'Kesan darah dan gore dihidupkan':'Kesan darah dan gore dimatikan')
+}
+function donateScreen(){
+ show('donate');
+ const native=navigator.userAgent.includes('KlinikZAndroid/');
+ ui.innerHTML=panel('Sumbangan',
+  '<div class="donateWrap"><button class="qrPicture" data-action="zoom" aria-label="Besarkan QR"></button>'+
+  '<article class="giftCopy"><small>PixelKarya™ &nbsp; / &nbsp; Malaysia</small><h2>Sokong PixelKarya</h2>'+
+  '<p>Suka main Klinik Z? Sumbangan kau membantu kami membangunkan game dan menambah misi baharu.</p>'+
+  '<div class="recipient"><small>Penerima · GXBank</small><strong>Nazrul Asyraf Bin Rozi</strong></div>'+
+  '<p>Imbas QR atau simpan gambar dan buka dalam aplikasi bank. Pilih jumlah dan semak nama penerima sebelum mengesahkan.</p>'+
+  '<a id="downloadQR" class="btn primary">'+ic('saveqr')+'Simpan gambar QR</a>'+
+  '<p class="freeNote">Sumbangan sukarela. Semua misi kekal percuma.</p></article></div>','','donatePanel');
+ const pic=$('donation').content.querySelector('img').cloneNode(true);
+ const wrap=ui.querySelector('.qrPicture');wrap.append(pic);wrap.insertAdjacentHTML('beforeend','<span>'+ic('zoom')+'Besarkan QR</span>');
+ $('downloadQR').href=native?'klinikz://save-qr':pic.src;
+ if(!native)$('downloadQR').download='PixelKarya-Sumbangan.png'
+}
+function zoomQr(){
+ if($('qrZoom'))return;
+ const d=document.createElement('div');d.id='qrZoom';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','QR GXBank');
+ d.dataset.action='shrink';d.append(ui.querySelector('.qrPicture img').cloneNode(true));
+ d.insertAdjacentHTML('beforeend',button('shrink',ic('back')+'Tutup','btn dark'));ui.append(d);d.querySelector('button').focus()
+}
+function closeQr(){$('qrZoom')?.remove();ui.querySelector('.qrPicture')?.focus()}
+
 const icons={
+ donate:'<path d="M12 14 4.6 7.2A3.9 3.9 0 0 1 10 1.6l2 2 2-2a3.9 3.9 0 0 1 5.4 5.6Z" fill="currentColor" stroke="none"/><path d="M2 15h3v6H2zm3 1h5l3 2h3l4-3q3-1 2 2l-6 5H9l-4-2"/>',
+ drop:'<path d="M12 2C10 6 5 10 5 15a7 7 0 1 0 14 0C19 10 14 6 12 2Z" fill="currentColor" stroke-width="1"/><path d="M8 15a4 4 0 0 0 4 4" stroke="#271122"/>',
+ saveqr:'<path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/>',
+ zoom:'<circle cx="10" cy="10" r="7"/><path d="m16 16 6 6M10 6v8M6 10h8"/>',
  cup:'<path d="M6 3h12v5c0 5-2.5 8-6 8s-6-3-6-8zM6 5H2v2c0 4 2 6 5 6m11-8h4v2c0 4-2 6-5 6M12 16v4M7 21h10"/>',
  infinity:'<path stroke-width="2.6" d="M12 12C9 8 8 7 6 7a5 5 0 1 0 0 10c2 0 3-1 6-5s4-5 6-5a5 5 0 0 1 0 10c-2 0-3-1-6-5z"/>',
  code:'<path d="M8 7l-6 5 6 5m8-10 6 5-6 5M14 4l-4 16"/>',
@@ -1869,12 +2276,12 @@ function soundBtn(){return iconButton('sound',save.sound?'sound':'mute',save.sou
 function home(){
  endless=false;game=null;selectZone(save.pieces);show('home');
  const full=document.fullscreenEnabled&&!navigator.userAgent.includes("KlinikZAndroid");
- ui.innerHTML='<div class="homebar">'+meta()+'<div class="utility">'+iconButton('board','cup','Papan kedudukan')+soundBtn()+(full?iconButton('full',document.fullscreenElement?'min':'full','Skrin penuh'):'')+'</div></div>'+
+ ui.innerHTML='<div class="homebar">'+meta()+'<div class="utility">'+button('donate',ic('donate')+'Sumbangan','supportBtn')+iconButton('board','cup','Papan kedudukan')+soundBtn()+(full?iconButton('full',document.fullscreenElement?'min':'full','Skrin penuh'):'')+'</div></div>'+
  '<div class="menu">'+titleArt+'<div class="actions">'+
  button('heroes',ic('play')+'<span>'+(save.cured?'Main semula':save.pieces||save.progress?'Sambung misi':'Mula misi')+'</span><i></i>','btn primary main-start')+
  '<div class="arcade">'+button('survival',ic('infinity')+'Tanpa henti','btn rush')+'</div>'+
  '<div class="twins">'+button('store',ic('bag')+'Kedai','btn dark')+button('help',ic('help')+'Cara main','btn dark')+'</div></div></div>'+
- '<div class="credits">'+button('privacy',ic('shield')+'Dasar Privasi','privlink')+button('restore',ic('disk')+'Simpanan 1.0','privlink')+'<span>© 2026 PixelKarya</span><small>v2.0.0</small></div>';
+ '<div class="credits">'+goreButton()+button('privacy',ic('shield')+'Dasar Privasi','privlink')+button('restore',ic('disk')+'Simpanan 1.0','privlink')+'<span>© 2026 PixelKarya</span><small>v2.1.0</small></div>';
  if(!canSave&&!introOn)toast('Storan disekat. Kemajuan hanya kekal dalam sesi ini.')
 }
 function head(title){
@@ -1946,6 +2353,7 @@ function instructions(){
  ['coin','Kumpul koin','Setiap zombie dan boss memberi koin secara automatik. Koin kekal jika kau tewas. Beli dan naik taraf di kedai.'],
  ['vial','Tiga stage setiap zon','Ikut anak panah. Selesaikan misi dan hapuskan zombie. Kalahkan boss di stage 3, kemudian kutip serpihan hijau.'],
  ['skull','Induk K-Z','Kumpul 5 serpihan untuk membuka True Boss. Dekati penyuntik apabila perisainya menyala. Jangan berdiri di zon merah.'],
+ ['drop','Kesan gore','Kesan darah dan cebisan zombi boleh dihidupkan atau dimatikan di menu utama dan semasa permainan dijeda.'],
  ['cup','Tanpa henti','Gunakan nama berbeza untuk setiap pemain. Pilih ikon piala untuk bandingkan skor, jumlah zombie dan masa. Tukar kod skor dengan kawan.']
  ];
  ui.innerHTML=panel('Cara main','<div class="lessons">'+list.map(([i,t,d])=>'<article>'+ic(i)+'<div><h3>'+t+'</h3><p>'+d+'</p></div></article>').join('')+'</div>',cta('heroes','Pilih watak'),'guide')
@@ -1957,7 +2365,7 @@ function pauseGame(){
  if(mode!=='fight'||game.dead)return;
  clearInput();show('pause');warm();const G=game;
  const info=G.endless?'Gelombang '+G.wave+' · '+G.down+' zombie · '+timeText(G.time):G.drop?'Dekati serpihan hijau untuk melengkapkan zon.':G.boss&&!G.trueBoss?zones[stage].tip:G.mission.hint;
- ui.innerHTML='<div class="dialog"><div class="dTop"><small>'+stageTitle()+' · '+(G.endless?G.who:zones[stage].name)+'</small>'+soundBtn()+'</div><h2>Misi dijeda</h2><p>'+info+'</p><div class="controlshelp">'+ic(heroes[G.p.type].icon)+'<div><b>'+heroes[G.p.type].power+' · '+guns[G.gun].name+'</b><p>'+heroes[G.p.type].desc(G.lv)+'</p></div></div>'+button('resume',ic('play')+'Sambung','btn primary')+button('quit',ic('home')+(endless?'Tamatkan sesi':'Menu utama'),'btn dark')+'</div>'
+ ui.innerHTML='<div class="dialog"><div class="dTop"><small>'+stageTitle()+' · '+(G.endless?G.who:zones[stage].name)+'</small>'+'<div class="pausePrefs">'+goreButton()+soundBtn()+'</div></div><h2>Misi dijeda</h2><p>'+info+'</p><div class="controlshelp">'+ic(heroes[G.p.type].icon)+'<div><b>'+heroes[G.p.type].power+' · '+guns[G.gun].name+'</b><p>'+heroes[G.p.type].desc(G.lv)+'</p></div></div>'+button('resume',ic('play')+'Sambung','btn primary')+button('quit',ic('home')+(endless?'Tamatkan sesi':'Menu utama'),'btn dark')+'</div>'
 }
 function askQuit(){
  show('quit');ui.innerHTML='<div class="dialog"><h2>'+(endless?'Tamatkan sesi?':'Keluar dari stage?')+'</h2><p>'+(endless?'Skor semasa akan direkodkan.':'Koin yang dikutip kekal. Kau perlu mulakan semula stage ini.')+'</p>'+button('resume','Teruskan misi','btn primary')+button(endless?'endRun':'home',endless?'Simpan skor':'Keluar','btn dark')+'</div>'
@@ -1979,7 +2387,8 @@ function summary(won){
 }
 function back(){
  if(introOn){dismissIntro();return}
- if(mode==='fight')pauseGame();
+ if(mode==='donate'&&$('qrZoom'))closeQr();
+ else if(mode==='fight')pauseGame();
  else if(mode==='pause')resume();
  else if(mode==='zones')heroScreen();
  else if(mode==='restore'&&$('confirmOld'))$('confirmOld').remove();
@@ -2020,6 +2429,10 @@ app.addEventListener('click',async e=>{
  case 'sub':if(stage<5&&(stage<save.pieces||i<=save.progress)){sub=i;zoneScreen()}break;
  case 'help':instructions();break;
  case 'privacy':privacy();break;
+ case 'donate':donateScreen();break;
+ case 'zoom':zoomQr();break;
+ case 'shrink':closeQr();break;
+ case 'gore':toggleGore(el);break;
  case 'store':returnTo=mode;shopTab=0;shop();break;
  case 'tab':shopTab=i;shop();break;
  case 'equip':case 'buy':shopAction(a,i);break;
