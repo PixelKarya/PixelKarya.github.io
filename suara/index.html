@@ -1,0 +1,1422 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#081328"><title>SUARA • Budak Baharu | PixelKarya</title><style>@font-face{font-family:Nun;src:url("media/font-1.ttf")}:root{--ink:#101932;--line:#455472;--gold:#ffce6a;--mint:#8df0d7;--txt:#fff5da;color:var(--txt);background:#050918;font:20px Nun,Arial,sans-serif}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}body{padding:0;margin:0;overflow:hidden;overscroll-behavior:none}#app{width:960px;height:540px;top:50%;left:50%;margin:-270px -480px;position:absolute;overflow:hidden;background:#0a1830;transform-origin:center;isolation:isolate}
+#cover,#dunia,#main,#intro,#scene,#popup,.shade,.full{position:absolute;inset:0;width:100%;height:100%}#cover{background-position:center;background-size:cover}#dunia,canvas,.avatar{image-rendering:pixelated}#main,#scene,#popup{pointer-events:none}#main>*,#scene>*,#popup>*{pointer-events:auto}#intro{z-index:30;background:#030611;display:flex;justify-content:center;align-items:center}video{width:100%;height:100%;object-fit:contain}#skip,#begin{position:absolute}#skip{display:none;right:28px;bottom:22px;font-size:16px;min-height:39px}#begin{background:var(--gold);color:var(--ink);padding:12px 30px;box-shadow:0 4px #af503b}
+button,.card,.badge,.tag{font:inherit;color:var(--txt);display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:7px 16px;min-height:46px;background:#101b35f5;border:2px solid var(--line);border-radius:9px;box-shadow:0 3px 0 #050d24}button{cursor:pointer;transition:transform .12s,border-color .12s;line-height:1.23}button:active:not(:disabled){transform:translateY(3px);box-shadow:none}button:focus-visible{outline:3px solid var(--gold)}button:disabled{opacity:.54;cursor:default}@media(hover:hover){button:hover:not(:disabled){border-color:var(--gold);filter:brightness(1.13)}}button svg{width:24px;height:24px;flex:none}.gold{background:linear-gradient(#ffdf89,#ffbe59);color:#392039;border-color:#fff2aa;box-shadow:0 4px 0 #bc5c38,0 7px #160f26}.teal{color:var(--mint);border-color:#448b85;background:#103443}.square{width:51px;height:49px;padding:0}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.stack{display:grid;gap:11px;align-content:start}.right{position:absolute;right:26px;top:21px;display:flex;gap:10px}.launch{position:absolute;top:73px;left:62px;text-align:center;width:367px}.word{width:362px;height:103px;filter:drop-shadow(0 5px #08122c)}.sub{font:700 16px monospace;letter-spacing:3.3px;color:#ffe5b5;display:flex;gap:12px;align-items:center;justify-content:center;margin:10px 0 32px;text-shadow:0 2px #16112b}.sub:before,.sub:after{content:"";display:block;width:35px;height:2px;background:#f5ad6a}.launch .stack{width:284px;margin:auto;gap:14px}.launch button{height:54px;justify-content:start;padding-left:28px;gap:19px;font-size:22px}.launch button:not(.gold) svg{color:var(--gold)}.launch button.teal svg{color:var(--mint)}.version{position:absolute;left:32px;bottom:18px;font:700 14px monospace;letter-spacing:1.2px;color:#e3dfee;text-shadow:0 1px 3px #000}.support{position:absolute;bottom:18px;right:25px;font-size:17px;min-height:42px}.support svg{color:#ff9285;width:21px}.dust{width:4px;height:4px;position:absolute;background:#ffeb90;box-shadow:0 0 9px #ffac4c;animation:drift 7s linear infinite;pointer-events:none!important}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}36%{opacity:.8}100%{transform:translate(55px,-96px);opacity:0}}
+.shade{background:#080e24b5;display:flex;justify-content:center;align-items:center;animation:fade .16s} @keyframes fade{from{opacity:.2}}.panel{width:670px;max-height:504px;display:flex;flex-direction:column;background:#111d35;border:3px solid #596888;border-radius:15px;box-shadow:0 6px 0 #050d22,0 15px 42px #06102999;overflow:hidden}.panel>header{display:flex;flex:none;align-items:center;justify-content:space-between;padding:13px 21px;border-bottom:2px solid #354460;background:#1b2a48}.panel>section{padding:21px 26px 26px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#6b7799 #14233a}h1,h2,h3,p{margin:0}h2{font-size:27px;line-height:1.14;color:var(--gold)}h3{font-size:21px;color:var(--mint)}p{line-height:1.41}small,.sm{font-size:17px;color:#c6d3e9;line-height:1.35}.mono{font:bold 15px monospace;text-transform:uppercase;letter-spacing:1.3px;color:var(--gold)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.grid>button{justify-content:start;text-align:left;min-height:54px}.grid>button svg{color:var(--gold)}.grid>.gold svg{color:inherit}.info{background:#1c2d49;border-radius:9px;padding:13px 17px;display:grid;gap:7px}.info .row button{font-size:17px;min-height:40px}.select{user-select:text;-webkit-user-select:text}.hud{left:19px;top:16px;position:absolute;display:flex;gap:9px;align-items:start}.hud .card{display:block;font-size:17px;line-height:1.25;padding:7px 14px}.hud .mono{font-size:14px;display:block;margin-bottom:3px}.hud button{font-size:18px;min-height:54px}.hud+ .right{top:16px;right:19px}.tip{position:absolute;left:50%;bottom:13px;transform:translateX(-50%);font-size:17px;white-space:nowrap;min-height:34px;background:#0c1b33ec;padding:5px 14px;pointer-events:none!important}.talk{position:absolute;bottom:21px;left:38px;width:884px;min-height:146px;padding:29px 38px 18px 25px;text-align:left;justify-content:start;background:#101a34f7;box-shadow:0 5px 0 #090d20;line-height:1.4;border:3px solid #8f99b2;cursor:pointer;font-size:23px;display:flex;align-items:center;gap:20px}.avatar{flex:none;border-radius:7px;width:94px;height:94px;background:url("media/image-1.png");background-size:300% 300%;box-shadow:0 0 0 2px #697495}.talk .avatar{width:113px;height:113px;margin:-9px 0 -2px -10px}.tag{position:absolute;top:-23px;left:22px;min-height:38px;color:#271c37;background:var(--gold);padding:4px 20px;border:2px solid #fff0af;font-size:20px}.hasface .tag{left:146px}.more{position:absolute;color:var(--gold);right:16px;bottom:11px;animation:bob 1s ease-in-out infinite}@keyframes bob{50%{transform:translateY(4px)}}.talk.chat{background:#0c2d3afc;border-color:#51cdb6}.chat .tag{background:var(--mint);border-color:#e0fff5}.chat .more{color:var(--mint)}.choices button{text-align:left;justify-content:start;min-height:55px;background:#203253}.choices button b{color:var(--gold);font-family:monospace}.choices h2{margin:6px 0 10px}.trans{background:#080f22d9;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:16px;cursor:pointer}.trans h1{font-size:47px;color:#ffe3a2}.trans p{max-width:660px;font-size:22px}.trans .mono{color:var(--mint);font-size:18px}
+#toast{position:absolute;z-index:12;left:50%;top:86px;transform:translateX(-50%);background:#0b1b35ef;box-shadow:0 3px 0 #06132a;border:2px solid #6fa6ac;color:var(--mint);font-size:18px;border-radius:8px;padding:8px 18px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:75%;width:max-content;text-align:center}
+.pairs,.comic{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.pairs button{height:66px;font:700 32px monospace}.pairs button svg{width:36px;height:36px}.comic button{display:flex;flex-direction:column;position:relative;font-size:16px;padding:7px 4px}.comic canvas{width:126px;height:99px}.comic span{position:absolute;top:10px;left:9px;background:#091536;color:var(--gold);width:26px;padding:3px;border-radius:4px}.selected,.pairs .match{border-color:var(--mint);color:var(--mint);opacity:1}.pitch{width:100%;height:140px;background:repeating-linear-gradient(90deg,#469863 0px,#469863 50px,#388963 50px,#388963 100px);border:3px solid #d9ffc5;position:relative;overflow:hidden}.pitch:before{content:"";position:absolute;left:5%;right:5%;height:5px;background:#b5eda1;top:84px}.target{background:#ffe17c;position:absolute;top:0;height:100%;width:26%;box-shadow:inset 0 0 0 3px #fffbd5}.moving{position:absolute;width:8px;height:100%;background:#24223b;top:0;transform:translateX(-50%)}.moving canvas{position:absolute;top:63px;width:42px;height:42px;left:-17px}.rating button{width:52px}.qr{display:block;width:310px;max-height:310px;object-fit:contain;margin:auto;background:white;border:10px solid white}.inline{color:var(--mint)}.center{text-align:center}.spr{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:#b6c4da}.big .talk{font-size:26px}.still *{animation:none!important;transition:none!important}.still .dust{display:none}
+summary{cursor:pointer;color:var(--mint)}details[open] summary{margin-bottom:12px}details p,details div{margin:7px 0}.qr{cursor:zoom-in}.talk.chat .tag{color:#113340}
+/* Antara muka 0.2 */
+:root{--gold:#ffd27a;--txt:#fff7e3;--mint:#91e8cf;--ink:#111c34;--line:#51607b}
+#cover{background-image:linear-gradient(90deg,#06152c9e,#08183330 41%,transparent 65%),linear-gradient(0deg,#071328ad 0%,transparent 21%),url("media/image-2.png")}
+#intro{background:#060f21}#begin{font-size:22px}button{border-width:1.5px;border-radius:12px;background:#172942f5;box-shadow:0 2px 0 #06102288}button svg{width:23px;height:23px}button:focus-visible{outline-offset:2px}.gold{border:1.5px solid #ffe7a1;box-shadow:0 3px #ba7041;background:linear-gradient(175deg,#ffe39e,#ffc063);color:#34243a}
+.right{right:24px;top:20px;gap:9px}.square{height:48px;width:48px;border-radius:15px;border-color:#c8dffd69;background:#0b1d37dc;box-shadow:0 3px 8px #0f152931}
+.launch{left:54px;top:57px;width:363px;display:flex;align-items:center;flex-direction:column}
+.studioName{color:#fff2c8;letter-spacing:4px;font:700 13px Nun;display:flex;align-items:center;gap:14px;text-shadow:0 1px 4px #091935;margin-bottom:8px}
+.studioName i{height:6px;width:6px;transform:rotate(45deg);background:#ffb758;box-shadow:0 0 8px #ff9831}
+.word{width:362px;height:105px;filter:drop-shadow(0 3px 1px #071226)}
+.sub{margin:8px 0 25px;font:700 16px Nun;letter-spacing:3px;color:#fff4d1;text-shadow:0 1px 4px #061327}
+.sub:before,.sub:after{height:1px;background:#ffcb7e;width:32px}
+.menuitems{display:grid;gap:11px;width:282px}
+.launch button{height:52px;width:100%;font-size:21px;letter-spacing:.1px;padding:0 22px;gap:17px;background:#0e2039ed;border:1.5px solid #a0c2e15e;box-shadow:0 3px 8px #0615275c}
+.launch button.primary{height:57px;font-size:22px;background:linear-gradient(171deg,#ffe69e,#ffc165);color:#28233d;border:1px solid #fff3c7;box-shadow:0 3px #ae6339;margin-bottom:3px}
+.primary svg:last-child{margin-left:auto;width:19px}
+footer{display:flex;align-items:center;gap:12px;position:absolute;left:29px;right:30px;bottom:18px}
+footer button,footer .support{font-size:17px;height:43px;min-height:0;padding:6px 16px;position:static;border-radius:22px;box-shadow:0 2px 7px #07132933;background:#0c1c36d9;border:1px solid #d5eaff52;gap:9px}
+footer svg{width:20px;height:20px}
+.supporthelp svg{color:#93e6ca}footer small{margin-left:auto;letter-spacing:1.4px;font-size:14px;color:#fff7e8;text-shadow:0 2px 4px #050912}
+.shade{background:#09142b9e;backdrop-filter:blur(4px)}
+.panel{background:linear-gradient(140deg,#172941,#101a33);border:1.5px solid #8ea8c381;border-radius:21px;box-shadow:0 8px 32px #0510266b}
+.panel>header{border-bottom:1px solid #93b3d237;padding:12px 22px 11px 27px;background:#3252782b}
+.panel>section{padding:21px 27px 24px;gap:14px}.panel>header h2{color:#ffdfa2;font-size:26px}.panel>header .square{background:#233850;border:1px solid #93aecb6b;border-radius:50%;width:42px;height:42px}
+.panel button{font-size:19px}.panel .gold{min-height:50px}.panel .info{background:#263955a3;border:1px solid #91b2d124;padding:14px 16px;border-radius:13px}
+.controller-title{font-size:18px;text-transform:uppercase;letter-spacing:1.6px;color:var(--mint)}.padChoose{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.padChoose button{height:58px}.padChoose .chosen{background:#ffd57b;color:#1b2039;box-shadow:0 3px #c68441;border-color:#fff2c1}.padChoose+small{font-size:18px;color:#e1ecf7;min-height:48px}
+.toggles button{height:58px;background:#273a54;border-color:transparent}
+.toggles i{display:flex;align-items:center;margin-left:auto;background:#0e1e34;width:44px;height:26px;border-radius:22px;padding:3px}.toggles i:before{content:'';height:20px;width:20px;background:#93a1b8;border-radius:50%}.toggles .on i{background:#4aab98}.toggles .on i:before{background:#ebfff6;transform:translateX(18px)}
+.hud{left:20px;top:16px;align-items:center;gap:0;background:#0d1c35ec;border:1px solid #daeeff57;border-radius:15px;padding:6px;box-shadow:0 4px 11px #07132929}
+.hud .where{display:flex;align-items:start;flex-direction:column;padding:0 15px 0 9px;line-height:1.08;font-size:18px;min-width:103px}
+.where span{font-size:14px;color:#bae3ed;margin-top:4px;letter-spacing:.3px}
+.hud .objective{box-shadow:none;background:#ffda85;color:#252444;border-color:#fff3b1;min-height:46px;border-radius:10px;font-size:18px;gap:8px;padding:5px 13px}.objective svg,.goalPin svg{fill:currentColor}
+.pin{position:absolute;transform:translateX(-50%);background:transparent;min-height:38px;border:0;box-shadow:none;padding:2px;color:#16203a;animation:bob 2.2s ease-in-out infinite;animation-name:mark;z-index:2}
+.pin:active:not(:disabled){transform:translateX(-50%)}
+@keyframes mark{50%{margin-top:-3px}}
+.pin span{font:700 17px Nun,sans-serif;white-space:nowrap;display:flex;gap:6px;align-items:center;padding:4px 11px 4px 9px;border:1px solid #ffe9b0;border-radius:10px;background:#ffda75;box-shadow:0 2px 6px #11203563}.pin span:after{content:'';position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);clip-path:polygon(0 0,100% 0,50% 100%);width:13px;height:7px;background:#ffda75}
+.pin.extra{animation:none;color:#c3ffee}.pin.extra span{background:#113f48ed;font-size:16px;border-color:#aaf6daba}.pin.extra span:after{background:#163b47}.pin svg{width:16px;height:16px}
+.controller,.ab{position:absolute;bottom:19px;touch-action:none}.controller{left:24px}.ab{right:22px;width:183px;height:143px;pointer-events:none!important}
+#pad,#pad *,#act,#sprint{touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}.controller *,#act,#sprint{pointer-events:auto}
+#pad{width:153px;height:153px;position:relative;display:grid;place-items:center;border-radius:50%;background:#0a1b38a6;box-shadow:0 2px 9px #07112933,0 0 0 2px #fcf2d89c,inset 0 0 0 5px #c5efef20}
+#pad i,#pad #thumb{position:absolute;display:grid;place-items:center;pointer-events:none}#pad i{width:35px;height:32px;transform:rotate(var(--a)) translateY(-56px);color:#fffaeb}#pad i svg{width:23px;height:23px;stroke-width:3}
+#pad #thumb{width:65px;height:65px;background:linear-gradient(#fff6db,#e9d7ad);border:3px solid #fff7e9;box-shadow:0 3px 0 #c59058,0 2px 9px #0b1f3b78;border-radius:50%}
+#pad #thumb:after{content:'';display:block;width:46px;height:46px;border-radius:50%;border:1.5px solid #d2b481}
+#pad.dpad{background:none;box-shadow:none}#pad.dpad #thumb{width:45px;height:45px;background:#152740a3;border:0;box-shadow:none;border-radius:5px}#pad.dpad #thumb:after{width:14px;height:14px;background:#fff9e299;border:0}
+#pad.dpad i{width:48px;height:50px;border:1.5px solid #ffffffaa;box-shadow:0 3px 5px #06102844;border-radius:13px;background:#0e2748d6;transform:rotate(var(--a)) translateY(-52px)}#pad.dpad i.pressed{background:#f9d887;color:#131c33}#pad i.pressed{color:var(--gold)}
+.ab button{position:absolute;font-size:31px;font-weight:bold;padding:0;border-radius:50%;box-shadow:0 3px 12px #06102440}
+#act{width:82px;height:82px;right:6px;bottom:48px;background:#ffda83f5;color:#2b2039;border:3px solid #fff1be;box-shadow:inset 0 -4px 0 #dc9957,0 3px 9px #0a18324d}
+#sprint{width:61px;height:61px;background:#0f2746cf;bottom:38px;left:8px;border:2px solid #fff4d8a3;font-size:25px}
+#sprint.pressed{transform:scale(.92);background:#429483}
+.ab small,#interact{position:absolute;bottom:5px;background:#0c1939d6;display:block;font-size:15px;white-space:nowrap;padding:3px 10px;border-radius:11px;color:#fff7e6}.ab small{left:15px}#interact{right:0;bottom:13px}
+#dunia{touch-action:none;image-rendering:auto}.talk{border:1px solid #97b0c8b3;background:linear-gradient(115deg,#0e223cfb,#0e1b33f7);border-radius:19px;box-shadow:0 7px 21px #06122f4a;bottom:18px;padding:25px 44px 16px 27px;min-height:137px;gap:22px;left:38px}
+.talk .avatar{width:111px;height:111px;border-radius:13px;box-shadow:0 0 0 2px #76a5a47a;margin:-8px 0 0 -13px}
+.talk #words{width:100%}.tag{border-radius:12px;font-size:19px;background:#ffd481;border:1px solid #ffefbd;box-shadow:0 2px 5px #0210264a}.hasface .tag{left:146px}.more{font-size:31px;bottom:7px;right:20px}
+.talk.chat{left:auto;right:32px;bottom:38px;width:495px;flex-direction:column;gap:10px;padding:18px 20px 25px;align-items:start;border:1px solid #79b8c0;background:#10283bf5;line-height:1.32}
+.chat .smsbar{display:flex;align-items:center;gap:10px;color:#bbe4e2;font-size:16px}.smsbar svg{width:19px;height:19px}.chat .tag{position:static;padding:0;margin:0;min-height:0;background:none;box-shadow:none;border:none;color:#95f2d6}
+.chat #words,.oldMessage{display:block;background:#265066;padding:11px 17px;border-radius:2px 15px 15px 15px;width:94%}.oldMessage{opacity:.8;font-size:18px}.chat .more{right:8px;bottom:17px}
+.choices button{padding:13px 20px;font-size:20px;gap:16px}.choices button b{font-size:17px}.choices .mono{letter-spacing:2.2px;color:#97e4d0}
+.trans{background:linear-gradient(90deg,#05132bf2 0%,#071530d9 34%,#0c1e38a6 64%,#10244228 100%);text-align:left;align-items:start;padding:0 84px;gap:14px}.trans h1{font-size:48px}.trans p{width:533px;font-size:23px;line-height:1.45}.trans .gold{min-width:235px;margin-top:15px;padding:13px 23px}
+.donation{display:grid;grid-template-columns:371px 1fr;gap:25px;align-items:center}.qrbox{padding:0;overflow:hidden;height:345px;background:#e9e9e9;border:0}
+.qrbox .qr{display:block;width:100%;max-height:342px;object-fit:contain;border:0;background:#e9e9e9}.donation .stack{gap:13px}.donation .gold{margin-top:5px}
+.qrzoom{background:#fff;display:grid;place-items:center;cursor:zoom-out}.qrfocus{height:538px;width:538px;position:relative;overflow:hidden}.qrfocus img{position:absolute;width:1152px;height:1008px;left:-307px;top:-192px;max-width:none}
+#toast{top:99px;font-size:17px;border-radius:15px}.desk{background:#253959}#main .right{z-index:3}
+#popup{z-index:8}
+#scene{z-index:5}
+#main .right{pointer-events:auto}.introclick{cursor:pointer}
+
+.cross{position:absolute;display:block;isolation:isolate;overflow:hidden;background:#111e36;padding:0;border:2px solid #ffd89a;box-shadow:0 4px 0 #422337,0 10px 24px #090e2066;border-radius:15px}
+.cross canvas{width:100%;display:block;image-rendering:pixelated}
+.atHome{width:209px;bottom:82px;right:34px;transform:rotate(-2deg)}
+.atHome:active{transform:translateY(2px) rotate(-2deg)}
+.adlabel{font:700 11px Nun,sans-serif;letter-spacing:1.5px;position:absolute;top:0;left:0;background:#14172cfa;color:#ffefcf;border-radius:0 0 6px;padding:2px 8px}
+.adlink{display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;color:#ffdb87;padding:2px 0 6px}
+.adlink svg{width:15px;height:15px}
+.onWall{width:108px;min-height:49px;top:96px;left:667px;border-radius:4px;transform:rotate(-2deg);border:2px solid #fee8b4;box-shadow:1px 3px 5px #241a34a6}
+.onWall .adlabel{font-size:9px;padding:1px 5px;letter-spacing:.6px}
+.promo{display:grid;grid-template-columns:558px 1fr;align-items:center;gap:20px}
+.demoView{width:558px;display:block;overflow:hidden;padding:0;position:relative;box-shadow:none;border-radius:14px;border:1px solid #908aa4}
+.demoView canvas{width:100%;display:block;image-rendering:pixelated}
+.demoView:active{transform:none}
+.promo .stack{gap:11px}
+.promo aside p{font-size:19px}
+.promo aside button{font-size:17px;padding:5px 8px}
+.eyebrow{font-size:15px;letter-spacing:2px;color:#88ead6}
+
+</style></head>
+<body><main id="app"><div id="cache" hidden><img id="oyenLogo" src="media/image-3.png" alt=""><img id="oyenSheet" src="media/image-4.png" alt=""><img id="pagi" alt="" src="media/image-5.png"><img id="petang" alt="" src="media/image-6.png"><img id="pelakon" alt="" src="media/image-7.png"><img id="gx" alt="" src="media/image-8.png"></div><div id="cover"></div><canvas id="dunia" width="960" height="540"></canvas>
+<div id="main"></div><div id="scene"></div><div id="popup"></div><div id="toast" role="status"></div>
+<div id="intro"><video playsinline preload="auto" id="introVid" src="../assets/tiger-impact.mp4"></video><button id="begin">Sentuh untuk mula &nbsp; ▸</button><button id="skip">Langkau ›</button></div>
+</main><script>
+// SUARA • jubin, latar, pelakon
+const $=id=>document.getElementById(id), canvas=$('dunia'), ctx=canvas.getContext('2d'), base=document.createElement('canvas')
+base.width=480;base.height=270
+let g=ctx,seed=33,blocks=[]
+function rnd(n){seed=seed*16807%2147483647;return Math.floor(seed/2147483647*n)}
+function r(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+const ink='#201d38',wood='#803e40',light='#ffdda0',paper='#fff3cf',sea='#275675',lake='#419b9e',mint='#8ad4b5'
+function box(x,y,w,h,c,b=ink){r(x-1,y-1,w+2,h+2,b);r(x,y,w,h,c)}
+function pix(x,y,s,c=paper,z=7){g.font='bold '+z+'px monospace';g.fillStyle=c;g.textAlign='center';g.fillText(s,x,y)}
+function line(x,y,a,b,c,w=1){let d=Math.max(1,Math.abs(x-a),Math.abs(y-b));for(let i=0;i<=d;i++)r(x+(a-x)*i/d,y+(b-y)*i/d,w,w,c)}
+function shade(x,y,w,h,c='#2e214d38'){r(x+2,y,w-4,h,c);r(x,y+2,2,h-4,c);r(x+w-2,y+2,2,h-4,c)}
+function solid(x,y,w,h){blocks.push([x,y,w,h])}
+function plank(x,y,w,h){box(x,y,w,h,'#d47b4d','#593140');r(x,y,w,2,'#ffd48a');r(x,y+h-3,w,3,'#944146');for(let i=0;i<w/8;i++)r(x+rnd(w-7),y+2+rnd(h-5),6,1,'#9c4c413f')}
+function book(x,y,c=lake){box(x,y,12,8,c,'#513347');r(x+2,y+7,10,1,paper);r(x+3,y+2,6,2,paper);r(x+1,y,1,7,'#4b3547')}
+function ball(x,y){shade(x-5,y-2,11,6);shade(x-6,y-12,12,12,ink);shade(x-5,y-11,10,10,paper);r(x-2,y-8,4,4,ink);r(x+3,y-5,2,2,ink);r(x-4,y-10,2,2,ink)}
+function prop(id,x,y){
+if(id=='ball')ball(x,y)
+if(id=='note')book(x-6,y-8,'#f5bf45')
+if(id=='cat'){shade(x-11,y-3,25,5);box(x-7,y-9,15,8,'#f19243');box(x-8,y-15,11,9,'#ffc053');r(x-8,y-18,3,5,wood);r(x+1,y-18,3,5,wood);r(x-6,y-12,2,2,ink);r(x,y-12,2,2,ink);r(x+9,y-13,3,12,wood)}
+if(id=='phone'){box(x-5,y-11,10,13,ink);r(x-4,y-10,8,9,mint)}
+}
+function photo(){
+let z=g;g=$('photo').getContext('2d');g.scale(3,3)
+for(let i=0;i<6;i++)for(let j=0;j<12;j++){r(j*16,i*16,16,16,'#41445e');r(j*16,i*16,15,15,i>2?'#6a8891':'#496679')}
+box(10,0,68,43,'#344459');pix(44,28,'C • 03','#8ca1aa',11)
+r(157,0,5,52,'#313d4b');r(143,52,19,5,'#364051');shade(55,65,89,16,'#263042')
+if(atlas.naturalWidth){g.drawImage(atlas,...frames[15],63,8,71,76);for(let i=0;i<3;i++)r(78+i*3,58+i*3,3,3,paper)}else{box(80,21,19,18,'#28626c');box(59,44,74,25,sea);box(65,25,59,49,'#146066')
+r(68,27,51,10,'#23969b');box(70,44,48,26,'#298d95');r(70,46,48,3,ink);r(72,47,15,1,light)
+for(let i=0;i<3;i++)r(107+i*3,54+i*3,3,3,paper)
+box(118,42,1,11,light);box(114,55,10,9,'#ff8f3e');r(115,52,2,4,'#ffac36');r(122,52,2,4,'#ffac36');r(116,59,2,2,ink);r(121,59,2,2,ink)
+}for(let i=0;i<96;i+=2)r(0,i,192,1,'#1a12362a')
+g=z}
+
+
+</script><script>
+// Episod pengenalan • Setiap rekod menyimpan peta, jam, tajuk, titik mula, misi dan penemuan.
+const names={a:'Aiman',m:'Amir',d:'Danish',s:'Sofea',f:'Faris',h:'Haziq',n:'Cikgu Nadia',i:'Ibu',y:'Alya','-':'Diari Aiman',b:'Aiman • dalam hati',u:'Nombor tak dikenali',l:'Pesanan lama',z:'4 Amanah • sembang kelas',q:'Aiman • mesej',w:'Amir • mesej',v:'Danish • mesej'}
+const chapters=[
+['home','6.32 pagi','Kotak terakhir',[240,135],[
+['y',122,164,'Alya',`
+y Abang, kotak yang tepi pintu tu jangan buang tau. Itu kapal angkasa Alya.
+a La… semalam kata nak buat istana.
+y Dah tukar. Kalau buat istana, macam mana Oyen nak pergi bulan?
+b Alamak. Komik Oyen. Aku janji nak siapkan sebelum masuk sekolah baru.
+- Alya dah gunting dua bulatan pada kotak tu. Dia jenguk dari satu lubang sambil hulur buku lukisan aku dari lubang satu lagi.
+y Abang baca sikit. Sampai bahagian Oyen tekan butang merah tu.
+a “Tiga… dua… satu…” Lepas tu…
+y Lepas tu apa? Dari rumah lama lagi dia kira sampai satu.
+b Aku selak buku tu sekali lagi. Tiga helai terakhir masih hilang. Dua malam aku selongkar kotak, entah kat mana aku letak.
+?janji|Alya masih mengintai dari dalam kotak.|Janji siapkan malam ni.|Ajak Alya reka sambungannya.|Beritahu yang lukisan tu hilang.
+~janji=1 a Malam ni abang siapkan. Kalau tak siap juga, abang basuh pinggan seminggu. Setuju?
+~janji=1 y Ibu! Ibu dengar tak abang cakap apa?
+~janji=2 a Apa kata kali ni Alya jadi pengarah? Abang lukis ikut arahan cik pengarah.
+~janji=2 y Oyen kena ada kawan. Kalau dia sorang je, siapa nak tolong kira?
+~janji=3 a Abang hilangkan tiga helai masa angkat barang. Abang takut nak beritahu Alya.
+~janji=3 y Oh. Ingatkan abang dah bosan lukis untuk Alya. Nanti Alya tolong cari, ya?
+y Nah. Pensel abang pun Alya dah jumpa. Ada kat celah kusyen. Tajam tau!
+- Pensel kuning yang dah kemek dekat hujung. Aku pusing perlahan-lahan. Dua huruf yang kami gores dulu masih ada. A dan R.
+b Tiga bulan aku tak pegang pensel ni. Rupanya selama ni ada dekat rumah.`],
+['i',145,209,'Ibu',`
+i Aiman Hakimi, nasi dah dua kali ibu panaskan. Nak ibu daftarkan sekali nasi ni masuk sekolah?
+a Makanlah ni, bu. Cuma hari ni… macam susah sikit nak telan.
+i Ibu dulu masa mula kerja kat klinik pun macam tu. Pagi tu saja tiga kali ibu tersalah masuk bilik doktor.
+a Lepas tu?
+i Kali keempat ibu periksa nama kat pintu.
+- Sambil tunggu aku habiskan nasi, ibu jahit butang lengan baju aku. Borang sekolah ada atas meja. Ruang alamat ayah masih kosong.
+i Ayah telefon malam tadi. Dia kata dia boleh ambil kamu berdua hari Sabtu. Kamu nak ibu jawab apa?
+?ayah|Sabtu pertama selepas pindah.|Minta ibu beritahu ayah aku rindu dia.|Aku nak telefon ayah sendiri nanti.|Aku perlukan masa sikit lagi.
+~ayah=1 i Nanti ibu beritahu. Kalau kamu rindu ayah, cakap je. Ibu okey.
+~ayah=2 i Baik. Nombor ayah sama. Kalau susah nak mula, tanya pasal perlawanan bola malam tadi.
+~ayah=3 i Baik. Kita bincang lagi bila kamu dah bersedia. Hari ni cukup fikir macam mana nak cari kelas.
+i Ini duit belanja. Ibu selitkan nombor telefon tempat kerja ibu dalam poket depan beg. Kalau ada apa-apa, telefon.
+a Bu, sekolah baru ni… cikgu dia tahu pasal sekolah lama?
+i Pengetua tahu kita pindah lepas ibu dengan ayah berpisah. Tentang budak-budak tu, ibu belum cerita.
+i Man, kalau ada yang kacau kamu lagi, telefon ibu. Tengah kerja pun ibu angkat.
+b Aku angguk. Ibu masih ingat aku yang kena kacau. Ada satu bahagian yang aku tak pernah cerita pada dia.`],
+['bag',380,226,'Beg merah',`
+- Masa aku selit pensel kuning dalam beg, sekeping gambar kelas lama jatuh tertiarap. Ada kesan gam pada satu sudut.
+b Dulu kami berdua berdiri kat belakang. Sekarang tinggal aku seorang senyum sampai nampak gigi. Aku sendiri yang koyakkan bahagian sebelah tu.
+- Entah kenapa aku buka semula perbualan yang dah berbulan-bulan aku sorok dalam arkib telefon.
+l R · 3 bulan lalu — Man, kau ada kat situ. Tolonglah bagitahu aku siapa mula dulu.
+- Aku biar skrin padam sendiri. Gambar tu aku simpan semula, jauh ke dalam poket beg.
+y Abang! Kalau jumpa kucing kat sekolah, ambil gambar!
+a Kalau dia bagi izin, abang ambil.
+b Satu hari saja. Cuba lalui satu hari tanpa siapa-siapa kenal aku yang dulu.`]
+],[
+['note',81,111,'Kertas',`- Sekeping resit lori sewa. Di belakangnya ada pelan rumah yang dilukis Alya. Dia lukis satu meja makan dengan empat kerusi.
+b Di rumah baru ni cuma ada tiga. Aku lipat kertas itu dan simpan dalam buku.`,'Pelan rumah Alya dengan empat kerusi.'],
+['clock',394,99,'Tingkap',`- Dari tingkap dapur aku nampak bas sekolah membelok di depan kedai dobi. Pada kaca masih ada pelekat harga.
+b Ada bunyi orang main badminton di tingkat bawah. Mungkin esok aku boleh tegur mereka.`,'Gelanggang di bawah rumah.']
+]],
+['gate','7.16 pagi','Di seberang pagar',[237,226],[
+['d',137,142,'Danish',`
+d Kalau cari pejabat, terus je. Kalau cari kantin, ikut bau sambal.
+a Aku cari Empat Amanah sebenarnya. Tapi bila kau sebut sambal tu…
+d Hah, sama kelaslah kita. Aku Danish. Kau yang Sofea suruh aku tunggu kat pagar tu rupanya.
+a Aiman. Patutlah. Aku tunggu sebelah pak cik pengawal dari tadi, sampai dia ajak aku minum.
+d Pak Din tu kalau kau duduk lama sikit, dia keluarkan papan dam. Habis lewat kita berdua.
+- Danish tarik tali beg yang dah melorot dari bahu. Dia tunjuk ke arah bangunan di seberang dataran.
+d Tu Blok B, kelas kita tingkat dua. Sebelah dia Blok C. Makmal, stor sukan, tandas belakang. Mesin air sejuk ada kat bawah tangga.
+a Yang penting tu mesin air, kan?
+d Kau cubalah naik dua tingkat lepas main bola. Nanti kau faham.
+- Tiba-tiba angin sapu setimbun kertas dari tangan seorang budak berkaca mata. Dua orang terus pijak kertas tu masa lalu.
+d Mir! Belakang kau ada lagi dua! Itu Amir, Man. Kelas kita juga.
+b Amir angkat tangan tanda terima kasih. Bila dia tunduk, helaian yang dia baru kutip terlepas lagi.`],
+['m',304,171,'Amir',`
+- Aku sampai tepat masa sehelai lagi kertas mendarat atas kasut aku. Ada lukisan sekolah dari pandangan atas. Setiap laluan dilukis dengan pen warna berbeza.
+m Maaf. Boleh angkat kaki sikit?
+?peta|Loceng hampir berbunyi. Apa Aiman buat?|Tolong kutip dan tanya tentang peta.|Panggil Danish supaya kami boleh bantu bersama.|Pulangkan helaian itu dan terus cari kelas.
+~peta=1 a Yang biru ni jalan pintas ke? Aku Aiman. Aku baru sampai dah sesat.
+~peta=1 m Laluan berbumbung. Kalau hujan, kasut tak basah sampai kantin. Nak satu? Yang ni comot sikit.
+~peta=1 a Aku ambil yang comot. Senang aku cam kalau hilang.
+~peta=2 a Danish, tolong tahan yang dekat longkang! Mir, kau pegang fail. Aku kutip yang bawah bangku.
+~peta=2 d Sempat! Lambat sikit dah kena kutip kat sungai.
+~peta=2 m Terima kasih. Selalunya aku tak cukup tangan. Ambillah satu peta seorang.
+~peta=3 a Nah. Aku kena cepat sikit, tak nak lambat hari pertama.
+~peta=3 m Oh, okey. Kelas kau ikut tangga sebelah kiri. Tangga kanan kena tutup.
+~peta=3 b Aku baru nak melangkah bila sesuatu berwarna oren terhayun depan mata.
+- Di zip beg hijau Amir tergantung anak kucing kain. Sebelah telinganya hampir tersangkut pada tiga jahitan putih di poket depan.
+a Eh. Oyen.
+m Hah?
+a Tak ada apa. Adik aku suka kucing.
+m Adik aku yang jahit. Mata sebelah besar sikit sebab dia dah mengantuk masa tu.
+- Amir ketawa kecil. Kemudian bunyi besi diketuk tiga kali dari tangga atas. Senyuman dia hilang. Dia cepat-cepat tarik zip beg.`],
+['s',236,112,'Sofea',`
+s Aiman Hakimi? Aku Sofea, ketua kelas. Cikgu tunggu kau kat tapak perhimpunan. Nasib baik sempat.
+d Aku dah tolong sambut dia. Catat dalam buku jasa baik, ya.
+s Aku catat sekali kau pakai stoking sebelah putih, sebelah kelabu.
+d Itu fesyen. Namanya mesin basuh rosak.
+s Lepas perhimpunan kita ada kerja berpasangan. Pilih tempat duduk sendiri, ya. Kalau Danish suruh bayar sewa meja, panggil aku.
+~peta=1 m Aiman, nanti aku tunjuk laluan biru tu. Ada satu bahagian aku belum siap ukur.
+~peta=2 d Habis ni kita bertiga satu pasukanlah. Penyelamat Kertas Blok B. Aku bahagian longkang.
+~peta=3 b Amir lalu di tepi kami dengan timbunan kertas yang lebih nipis. Satu penjuru failnya dah basah.
+- Kami ikut arus pelajar menuju ke dataran. Tanpa sedar aku dah ketawa kuat. Rasanya dah lama aku tak macam ni.`]
+],[
+['cat',372,222,'Kucing',`- Seekor kucing oren bermalas di bangku. Telinga kirinya bertakuk kecil seperti bulan sabit.
+a Maaf mengganggu, encik. Adik saya perlukan bukti yang encik wujud.
+- Klik. Dalam gambar, kucing itu sedang menguap lebar. Aku hantar kepada Alya.`,'Gambar si Oyen sekolah untuk Alya.'],
+['board',72,177,'Notis',`- NOTIS • Mulai hari ini, tangga kanan Blok B ditutup untuk kerja pembaikan. Semua pelajar diminta menggunakan tangga kiri.
+b Ada orang tambah anak panah biru pada notis tu. Kecil sangat sampai kena rapat baru nampak.`,'Anak panah biru di bawah notis.']
+]],
+['klass','8.05 pagi','Kerusi kosong',[296,121],[
+['f',368,124,'Faris',`
+f Aiman, kan? Sini kosong. Aku Faris. Tadi masa cikgu kenalkan kau, dia kata kau main bola. Posisi apa?
+a Sayap kanan. Tapi aku lagi banyak tolong angkat kon daripada main.
+f Petang ni turun padanglah. Sayap kanan kita patah tangan minggu lepas. Ada sesi pemilihan ganti dia.
+h Jatuh basikal. Jangan risau, main dengan Faris selamat lagi.
+f Yang banyak mulut ni Haziq. Dia jaga masa latihan. Kau nak cuba, datang pukul tiga setengah.
+- Faris tarik keluar kerusi dengan kaki. Ada tompok cecair pemadam di tepi meja. Macam ada orang cuba tutup satu nama.
+s Semua, tengok depan sekejap! Cikgu nak kita susun empat keping gambar dan tulis dialog untuk gambar terakhir. Nanti kita pamerkan kat pusat sumber.
+d Kalau perlukan model, aku boleh buat tiga muka. Sedih, gembira, tak siap kerja rumah.
+m Aku ada pen warna kalau sesiapa nak pinjam.
+?meja|Dengan siapa kau nak siapkan komik?|Amir. Aku suka lukisan peta dia.|Danish. Mesti dia ada idea kelakar.|Faris. Boleh tanya pasal pemilihan.
+~meja=1 m Kau pasti? Aku selalu lambat bila kena fikir dialog.
+~meja=1 a Eloklah. Kau tolong semak ayat aku. Aku ni jenis tulis dulu, fikir kemudian.
+~meja=2 d Aku dah sedia. Syaratnya, kalau menang hadiah makanan, kita bahagi sama rata. Tujuh puluh untuk aku.
+~meja=2 a Lima puluh. Itu pun kalau kau boleh kira berapa separuh daripada seratus.
+~meja=3 f Kau buat dialog, aku lukis belon cakap tu. Aku pandai lukis bulat je.
+~meja=3 a Nanti kalau ayat aku panjang, pandai-pandailah kau besarkan bulatan tu.
+- Sofea keluarkan satu sampul kad. Dari tempat aku duduk, aku nampak bucu kotak dan sepasang telinga oren tersembul keluar.`],
+['card',168,108,'Kad komik',`
+s Ini komik lama kelab kartun kita. Cuba susun dari mula sampai habis. Penulis asal sengaja kosongkan ayat terakhir.
+b Nama kucing ni Kapten. Dia tengah buat kapal daripada kotak. Kalau Alya nampak, mesti dia kata orang tiru idea dia.
+~cat=1 a Ini kucing dekat pagar tadi! Aku ada gambar dia menguap.
+~cat=1 s Memang dia pun. Budak kelab kartun lukis ikut gambar dia masa hari sukan tahun lepas.
+@comic
+- Di panel terakhir, Kapten duduk berdua dengan seekor anak kucing di dalam kapal kotak mereka. Ada satu gelembung dialog kosong.
+~meja=1 m Kalau dua-dua takut nak terbang, siapa nak tekan butang mula?
+~meja=2 d Kalau kita letak “meow” je, cikgu terima tak agaknya?
+~meja=3 f Kotak tu nampak kecil sangatlah. Kita lukis enjin sikit, baru boleh terbang.
+?komik|Apa yang Kapten cakap?|“Kita tekan sama-sama. Tiga, dua…”|“Kat bulan ada orang jual ikan tak?”|“Kalau kau belum sedia, esok pun boleh.”
+~komik=1 b Aku lukis dua tapak kaki atas satu butang merah. Baru teringat, Oyen kat rumah pun masih tunggu nak berlepas.
+~komik=2 b Aku tambah seekor ikan pakai sut angkasa di luar tingkap. Dari belakang, aku dengar Danish mendengus tahan gelak.
+~komik=3 b Aku biarkan kapal mereka di tanah. Di luar kotak, langit dipenuhi bintang. Ada masa lagi esok.
+s Tulis nama dua-dua kat belakang kad, ya. Rehat nanti kita pergi tampal sama-sama.
+b Nama dua-dua. Aku tulis nama sendiri perlahan-lahan. Bila sampai giliran nama kedua, mata pensel aku patah.
+l R · 3 bulan lalu — Man, tolong padam nama aku daripada lukisan tu.
+- Aku buka genggaman. Ada kesan huruf R terbalik di tapak tangan aku.`],
+['m',86,188,'Amir',`
+m Man, penutup pensel kuning kau jatuh. Nasib baik aku nampak. Kalau masuk celah papan ni memang tak jumpa dah.
+a Terima kasih. Macam mana kau tahu ni aku punya?
+m Aku ada satu macam ni. Tapi yang aku punya tak ada kesan gigi.
+~meja=1 m Terima kasih tulis nama aku dulu. Selalunya orang lupa.
+~meja=2 m Aku dengar Danish cerita rancangan dia nak jual komik korang kat pasar malam.
+~meja=3 m Faris tu, kalau dia nampak kertas kosong, mesti dia lukis bola. Tadi dia berjaya tahan diri. Hebat.
+~note=1 a Aku jumpa nota petua bentang depan kelas. Ada gambar cermin mata sebiji macam kau.
+~note=1 m Kau jumpa? Aku tinggalkan untuk budak yang duduk situ lepas aku. Kau boleh cuba. Aku yang angguk nanti.
+- Dua waktu kelas berlalu. Lima minit sebelum rehat, Haziq lalu sambil mengetuk meja Amir. Tiga kali. Amir terus tutup buku.
+h Mir, meja biasa nanti. Faris dah kira kau sekali. Kau ingat kan apa kena bawa?
+m Aku ingat.
+a Latihan bola juga ke?
+m Tak. Aku… ada urusan. Kau makan dulu kalau aku lambat.
+b Sebelum buku dia tertutup, aku sempat nampak beberapa tarikh. Di sebelahnya tertulis RM2, RM2, RM3. Semuanya dibulatkan dengan pen merah.
+- Loceng rehat berbunyi. Haziq menunggu di pintu dan Amir sengaja ambil masa mengikat tali kasut yang dah siap diikat.`]
+],[
+['note',274,204,'Nota meja',`- Ada nota diselitkan dalam laci. “Kalau kena berdiri depan kelas, cari muka orang yang angguk masa kau cakap. Kurang sikit rasa nak pitam.”
+b Di hujung ayat ada lukisan cermin mata bulat.`,'Petua pembentangan dari laci.'],
+['d',416,187,'Danish',`d Ada pensel lebih tak? Aku pinjamkan pensel aku kat orang tadi. Tapi aku tak ingat siapa.
+a Yang terselit kat telinga kau tu apa?
+d …Penerima anugerah mata paling tajam tahun ini, Aiman Hakimi!`,'Pensel Danish yang hilang.']
+]],
+['canteen','10.12 pagi','Meja hujung',[240,249],[
+['d',113,191,'Danish',`
+d Kau tengok barisan mi goreng tu. Kalau nak beli, kena tahu satu benda dulu.
+a Apa dia?
+d Mak cik tu suka tanya khabar satu keluarga. Aku ada enam adik-beradik. Sekali beratur, habis rehat.
+a Habis tu kau beli apa?
+d Dua karipap. Satu untuk aku sekarang, satu untuk aku lima minit lagi.
+- Di kaunter air, Amir kira syiling dalam tapak tangan dua kali. Dia pandang senarai harga, masukkan semula syiling kemudian minta segelas air kosong.
+a Dia dah makan ke?
+d Katanya dah makan. Tapi semalam dia tanya aku, kalau beli nasi lemak separuh, boleh bayar separuh tak?
+a Boleh ke beli separuh?
+d Boleh. Aku pernah tanya. Mak cik tu bagi sebungkus juga.
+- Faris melambai dari meja tengah. Haziq ketuk permukaan meja dengan duit syiling. Tiga ketukan yang sama.
+d Tu Faris panggil kau. Pergilah dulu. Aku jaga tempat.
+b Danish letak karipap kedua di tempat kosong depan dia. Dia tarik satu lagi kerusi dengan kaki.`],
+['f',271,128,'Faris',`
+f Mir, aku dah cakap kat budak-budak hari ni kau belanja air. Jangan buat aku kena bayar pula.
+m Aku kata kalau ada lebih. Aku ada tiga ringgit je hari ni. Nak bayar bas balik lagi.
+h Dua gelas je. Esok kita tukar giliran.
+m Ziq, jangan rakam aku. Berhentilah.
+- Haziq halakan telefon ke muka Amir. Bulatan merah di penjuru skrin berkelip. Aku pun masuk dalam gambar, betul-betul di belakang dia.
+h Cakap sekali lagi, Mir. Berapa ringgit? Nanti aku letak dalam kumpulan, kita kumpul derma untuk kau.
+f Alah, rilekslah. Semua orang pernah kena. Kat sekolah lama kau pun mesti macam ni kan, Man?
+b Aku pernah jadi budak yang semua orang rakam. Aku ingat lagi macam mana nak buat kamera tu berpaling ke arah orang lain.
+?kantin|Haziq masih merakam. Faris pandang kau.|“Mir, jom makan dengan kami.”|Pergi panggil guru bertugas.|Gelak sekali supaya Faris terima aku.
+~kantin=1 a Mir, Danish dah simpan tempat. Jom. Haziq, simpan telefon tu dulu.
+~kantin=1 f Alah, baru nak kenal dah kena tinggal. Petang ni jangan hilang pula, Aiman.
+~kantin=1 m Terima kasih. Aku dah nak bangun tadi. Kaki kerusi dia atas tali beg aku.
+~kantin=2 - Aku beritahu guru bertugas di kaunter hujung apa yang aku nampak. Dia datang bersama aku dan minta Haziq turunkan telefonnya.
+~kantin=2 f Cikgu, kitorang main-main je. Kami kawan sekelas.
+~kantin=2 - Cikgu ajak Amir duduk di tempat lain. Seorang lagi guru datang untuk bercakap dengan Faris dan Haziq secara berasingan.
+~kantin=3 a Tiga ringgit je? Patutlah kira lama sangat.
+~kantin=3 h Hah! Budak baru pun perasan!
+~kantin=3 - Faris ketawa sambil tepuk bahu aku. Dua saat aku rasa lega. Lepas tu aku nampak muka Amir.
+~kantin=3 m Aku nak pergi dulu. Jangan ikut aku.
+- Seorang lagi pelajar cuba merakam dari meja tepi. Danish berdiri di depan kameranya dan angkat dua ibu jari.
+d Kalau nak gambar aku, cakaplah awal. Aku boleh sikat rambut.`],
+['m',379,197,'Amir',`
+~kantin=3 - Aku kembali ke meja Danish. Amir dah duduk di hujung sana. Aku berhenti dekat kerusi kosong, tunggu kalau-kalau dia nak cakap sesuatu.
+~kantin!3 - Bila aku sampai semula ke meja Danish, Amir dah duduk di hujung. Dia patahkan karipap yang Danish tinggalkan tu jadi dua.
+~trust+2 m Kadang-kadang aku fikir kalau aku diam je, lama-lama dia orang bosan. Tapi bila aku diam pun dia orang gelak.
+~trust+2 a Dah lama ke dia orang minta duit macam tu?
+~trust+2 m Mula-mula pinjam seringgit dua. Lama-lama aku pula yang berhutang. Tak tahu sejak bila aku setuju nak belanja satu meja.
+~trust-2 m Kalau kau nak tanya pasal tadi, aku belum nak cerita. Penatlah, Man.
+?ruang|Suara Amir makin perlahan. Apa kau nak cakap?|“Kalau kau nak teman, aku ada.”|Minta maaf dan beri dia ruang.|“Tunjuk mesej dia orang. Biar aku tengok.”
+~ruang=1 m Aku nak duduk diam sekejap. Kalau kau pergi pusat sumber nanti, tunggu kat pintu. Aku menyusul.
+~ruang=2 ~kantin=3 a Aku minta maaf sebab ejek kau. Aku tak patut cakap macam tu. Aku duduk sana dulu.
+~ruang=2 ~kantin!3 a Maaf, aku yang asyik tanya. Aku duduk sana dulu, ya.
+~ruang=2 m Terima kasih. Aku nak makan sekejap. Dari pagi tak sempat makan apa-apa.
+~ruang=3 m Jangan, Man. Aku tak bagi kau baca mesej aku.
+~ruang=3 b Aku undur selangkah dan angguk. Tangan aku yang dah terhulur jatuh semula ke sisi.
+- Sofea muncul dengan sampul kad komik kami. Dia duduk di sebelah Amir dan tanya sesuatu dengan perlahan. Amir angguk.
+s Aku nak hantar komik sebelum rehat habis. Man, kau boleh tolong bawa yang ni? Biar aku jalan dengan Amir.`]
+],[
+['h',409,124,'Haziq',`h Aiman, kau ada masuk kumpulan sembang kelas? Ada dua. Satu ada cikgu, satu lagi tak ada.
+a Siapa jaga yang tak ada cikgu tu?
+h Entah. Dulu Danish. Lepas tu orang asyik tukar nama kumpulan tengah malam, dia keluar.`,'Danish keluar daripada sembang tanpa guru.'],
+['note',58,149,'Resit',`- Di belakang resit air ada senarai harga daripada kantin. Air kosong percuma. Teh ais seringgit. Satu pesanan dengan pen merah berbunyi “Belum makan? Jumpa mak cik.”
+b Tulisan pada baris terakhir jauh lebih besar daripada senarai harga.`,'Pesanan mak cik kantin.']
+]],
+['library','10.28 pagi','Nama di belakang kad',[238,240],[
+['s',135,143,'Sofea',`
+s Letak komik kat meja tu. Man, sementara aku cari pita pelekat, tolong padankan kad barang hilang ni kejap, boleh?
+a Kenapa ada dua untuk setiap barang?
+s Satu untuk papan kenyataan, satu untuk fail. Kalau orang datang tuntut, senang nak semak. Minggu lepas tiga orang kata payung yang sama tu dia punya.
+d Tiga-tiga betul.
+s Memanglah, Danish. Kau dengan dua orang adik kau. Payung mak kau.
+@pairs
+s Eh, ada satu lagi atas meja. Kunci kecil dengan reben biru. Belum sempat buat kad. Aku jumpa dekat tangga belakang pagi tadi.
+m Itu kunci mangga beg sukan aku! Aku dah ikat reben pun boleh tercicir lagi. Nak kena isi borang ke?
+s Boleh. Tulis nama dan masa kat sini. Kalau ada barang lain yang hilang, beritahu aku.
+- Amir mula tulis tarikh semalam. Dia berhenti, kira sesuatu dengan jari, kemudian betulkan tarikh tu ke hari Jumaat lepas.
+b Sofea dah tampal komik kami pada papan pameran. Sebelah kanan gambar tu, dia lipat bucu kad supaya dua-dua nama nampak.`],
+['m',318,136,'Amir',`
+~trust+3 m Aiman, kau boleh tengok sekejap? Jangan ambil gambar, ya. Ada nama orang lain dalam ni.
+~trust+3 - Amir buka buku bersampul hijau. Di sebelah setiap tarikh dan jumlah wang ada satu huruf. F atau H. Ada hari yang ditanda dua kali.
+~trust+3 m Aku mula catat bila ibu ingat aku guna duit beli kad permainan. Aku tak tahu macam mana nak tunjukkan benda ni kat dia.
+~trust-3 m Aku dah cakap dengan Sofea. Dia tolong buatkan janji temu dengan Cikgu Nadia lepas sukan nanti.
+~trust-3 b Dia simpan buku hijau sebaik aku sampai. Aku cuma sempat nampak satu muka surat penuh tarikh.
+a Kawan aku dulu pun simpan cerita dia dalam buku. Sekali tu, ada budak kelas aku baca kuat-kuat depan semua orang. Lepas tu dia dah tak bawa buku tu.
+m Kawan lama kau?
+a Dulu kami rapat. Sekarang… aku dah lama tak balas mesej dia.
+m Kalau aku cerita dekat cikgu, budak-budak kelas kita tahu juga ke nanti?
+?izin|Amir genggam buku hijau dia.|“Kita tanya cikgu dulu siapa yang perlu tahu.”|“Aku janji tak ada orang lain akan tahu.”|“Kalau nak, aku boleh teman kau.”
+~izin=1 a Aku tak tahu siapa perlu tahu. Kita boleh tanya cikgu dulu sebelum tunjuk apa-apa.
+~izin=2 a Aku janji benda ni takkan keluar dari bilik tu.
+~izin=2 m Macam mana kau boleh janji untuk orang lain?
+~izin=2 a Betul juga. Maaf, aku cakap tanpa fikir. Kita tanya cikgu sendiri dulu.
+~izin=3 a Aku boleh tunggu luar kalau kau lebih selesa. Kalau kau nak orang lain teman pun boleh.
+~trust+4 m Nanti lepas latihan, tunggu aku dekat tepi padang boleh? Sofea dah buat janji temu dengan cikgu. Aku nak kau ikut.
+~trust-4 m Aku rasa aku nak pergi dengan Sofea dulu. Tapi kalau cikgu tanya kau apa yang jadi, tolong cerita betul-betul.
+- Amir simpan buku tu dalam beg. Di hujung rak, Danish dah dua kali panggil aku. Dia tunjuk sekeping gambar lama di papan kelab.`],
+['d',177,208,'Danish',`
+d Man, kau cari aku dalam gambar kelab ni. Petunjuk dia, sebelah pasu. Yang muka kena tampal harga tu.
+a Siapa buat?
+d Entah. Murah pula tu, empat puluh sen. Paling kurang letaklah dua ringgit.
+~h=1 b Patutlah Haziq kata Danish keluar kumpulan sembang. Aku perasan bawah pelekat tu ada kesan gam lama. Dah berapa kali agaknya?
+?danish|Danish gelak sambil cuba kopek pelekat tu.|Tanya perlahan, “Kau okey ke?”|Buat lawak pasal harga aku sendiri.|Tawarkan diri temankan dia minta tukar gambar.
+~danish=1 d Eh. Aku… okey. Sebenarnya aku tak suka sangat. Kalau aku tak gelak dulu, semua orang tunggu nak tengok aku marah.
+~danish=1 a Aku faham. Aku pun selalu buat macam tu. Kau nak aku teman nanti, cakap je.
+~danish=2 a Kalau aku mungkin dua puluh sen. Tapi dapat sekali kotak pensel terpakai.
+~danish=2 d Hah. Baguslah. Kelas kita memang kedai serba murah.
+~danish=2 b Dia ketawa sekali saja. Aku perasan dia tak pandang gambar tu lagi.
+~danish=3 d Boleh. Tapi biar aku yang cakap, ya? Kau berdiri kat sebelah aku je.
+~danish=3 - Aku ikut sampai ke meja pengawas. Suara Danish tersekat sekejap sebelum dia mula bercakap.
+- Loceng tamat rehat berbunyi. Sepanjang kelas Matematik, aku asyik lukis dua orang budak berdiri sebelah pasu. Salah seorang tu ada tanda harga di dahi.`]
+],[
+['note',65,182,'Majalah',`- Majalah sekolah tahun lepas. Di halaman kelab kartun, nama pelukis komik mingguan ialah Amir Hakim.
+b Patutlah garisan Kapten nampak sama macam kucing di hujung peta dia.`,'Amir pernah melukis untuk majalah sekolah.'],
+['board',418,180,'Jadual',`- Bilik kaunseling dibuka selepas kelas sehingga aktiviti kokurikulum tamat. Pelajar boleh hadir bersama rakan atau membuat janji temu.
+a Boleh juga kalau cuma nak tanya soalan. Baguslah.`,'Waktu kaunseling selepas kelas.']
+]],
+['field','3.42 petang','Tiga hantaran',[58,222],[
+['f',171,150,'Faris',`
+~kantin!2 f Datang juga kau! Ingatkan lepas rehat tadi kau dah tak nak dekat dengan aku.
+~kantin=2 f Tadi cikgu suruh aku tunggu dia lepas latihan. Kau yang panggil cikgu tu, kan? Aku ingat kau dah tak jadi turun.
+a Aku datang sebab nak main bola, Ris. Boleh mula sekarang?
+f Boleh. Cari kawan yang tak dikawal. Bila dia angkat tangan, kau hantar bola. Tak payah kuat sangat.
+h Aku jaga kiraan. Tiga hantaran tepat. Kalau terlepas, cuba balik.
+- Faris membuka lilitan pita di pergelangan tangannya dan bagi separuh kepada Haziq untuk membaiki kasut yang hampir tertanggal tapaknya.
+b Kalau tapak kasut Haziq terkopek sikit pun Faris perasan, takkan dia tak nampak tangan Amir menggeletar tadi?
+f Aiman! Mata kat bola, bukan kat awan. Sedia?`],
+['ball',237,174,'Bola',`
+@shoot
+~gol=1 f Cantik hantaran terakhir tu. Kau nampak aku angkat tangan terus bola sampai. Esok datang lagi, boleh?
+~gol!1 f Tak apa. Mula-mula aku pun selalu tersalah agak. Kalau free, esok datanglah lagi.
+- Lepas jurulatih tiup wisel, Haziq tarik aku ke tepi. Dari telefon dia kedengaran bunyi syiling berlaga. Muka Amir muncul, kemudian suara aku.
+~kantin=1 h Yang kau panggil dia pergi makan ni aku boleh potong. Tinggal bahagian dia cakap tiga ringgit.
+~kantin=2 h Aku dah janji dengan cikgu takkan kongsi. Tapi kalau yang tengok cuma budak pasukan kita, kira okeylah kan?
+~kantin=3 h Dengar ni. “Patutlah kira lama sangat.” Terus senyap dia, Man.
+f Kita tunjuk dekat geng bola je. Lima minit lagi semua dah lupa.
+b Lima minit. Itu juga yang aku cakap kat R dulu. Dah tiga bulan, aku masih ingat setiap perkataan dalam mesej dia.
+~kantin=1 b Tadi aku ajak Amir pergi sebab nak jauhkan dia daripada kamera. Sekarang orang yang pegang kamera tu tunggu anggukan aku.
+~kantin=2 b Aku ingat bila cikgu dah datang, video ni pun habis kat situ. Rupanya fail tu masih ada.
+~kantin=3 b Dengar suara sendiri dalam rakaman tu lagi teruk daripada dengar Faris ketawa.
+?video|Haziq tunggu reaksi kau.|“Jangan hantar. Amir tak setuju dirakam.”|Beredar dan catat kejadian untuk cikgu.|“Kalau dalam kumpulan kita saja, okeylah.” 
+~video=1 h Aku belum tekan pun, Man.
+~video=1 a Bagus. Biar macam tu. Kau dengar sendiri tadi dia suruh berhenti.
+~video=1 - Ibu jari Haziq bergerak jauh daripada butang hantar. Dia kunci skrin tanpa menjawab.
+~video=2 - Aku beredar ke bangku jurulatih, keluarkan buku dan catat masa, tempat serta siapa yang ada. Rakaman tu aku tak minta.
+~video=2 b Dalam buku aku, kejadian itu cuma empat baris. Susah betul nak tulis baris yang ada nama sendiri.
+~video=3 h Okey. Tiga orang dulu.
+~video=3 - Beberapa saat kemudian, bunyi notifikasi bersahutan dari beg di tepi padang. Perut aku rasa sejuk.
+~video=3 a Haziq, tunggu. Aku tarik balik. Minta mereka jangan sebarkan. Tolong.
+~video=3 h Dah ada orang buka, Man. Aku tak tahu siapa dah simpan.`],
+['h',345,191,'Haziq',`
+h Kau tahu tak, kasut aku ni Faris yang belikan. Masa pemilihan dulu aku nak tarik diri sebab tak ada kasut. Dia datang rumah bawakan sepasang.
+a Aku nampak dia tolong kau tadi.
+h Kadang-kadang aku rasa kalau aku tak ikut dia, musim depan tak ada siapa nak pilih aku.
+a Masa dekat kantin, kau yang pegang telefon, Ziq.
+- Haziq tunduk, kuis rumput dengan kasut yang Faris baru tolong tampal. Hujung pita tu dah terangkat balik.
+h Beg hijau Amir mana, Man? Tadi dia letak dengan beg kita dekat bangku ni. Aku ada barang dia.
+a Pulangkan apa?
+h Nanti aku pulangkan sendiri. Kalau dia tanya… kau cakap aku cari dia, ya.
+- Di tepi padang, Sofea lambai ke arah aku. Amir ada di sebelahnya dengan buku hijau di tangan. Bahu dia kosong. Ke mana beg dengan kucing oren tu?
+~trust+4 m Man, kau masih boleh teman aku? Aku rasa kita kena pergi sekarang.
+~trust-4 s Aiman, kami nak ke bilik kaunseling. Cikgu mungkin nak dengar apa yang kau nampak juga. Kau boleh ikut?`]
+],[
+['note',82,112,'Bangku',`- Ada cebisan benang putih tersangkut pada bangku tepi padang. Tempat semua orang letak beg sebelum latihan. Aku cuba ingat siapa yang duduk di sini tadi.
+b Ramai sangat orang lalu. Benang tu boleh jadi milik sesiapa saja.`,'Bangku tempat beg dikumpul sebelum latihan.'],
+['d',411,148,'Danish',`d Jurulatih kata aku patut main sebagai penjaga gol. Refleks aku cepat katanya.
+a Dia tengok kau tangkap bola?
+d Tak, dia tengok aku sambut karipap yang jatuh dari pinggan dia.`,'Percubaan pertama penjaga gol Danish.']
+]],
+['office','4.18 petang','Bilik di hujung',[232,245],[
+['n',306,136,'Cikgu Nadia',`
+n Masuk, semua. Boleh pilih nak duduk di mana. Yang tepi tingkap tu kerusi dia berdecit sikit. Cikgu sendiri selalu terkejut.
+s Cikgu, beg Amir hilang dekat padang. Kami dah cari dekat bangku dengan jurulatih. Pasal yang jadi waktu rehat tu pun Amir nak cerita.
+n Terima kasih, Sofea. Cikgu telefon pengawal dan guru di padang dulu. Amir, kamu cedera di mana-mana? Ada sesiapa ikut kamu ke sini?
+m Saya tak cedera. Tapi saya tak nak turun padang semula. Saya takut mereka tunggu kat tangga.
+n Kamu boleh tunggu di sini. Cikgu akan hubungi ibu kamu. Nanti kita aturkan siapa yang boleh tunggu kamu di pagar esok pagi.
+~izin=1 a Cikgu, siapa akan tahu kalau kami cerita kat sini?
+~izin!1 m Kalau saya cerita, cikgu akan panggil mereka masuk sekali ke?
+n Kita bercakap berasingan. Cikgu perlu beritahu guru yang uruskan kes ini dan penjaga supaya kamu selamat. Cikgu akan terangkan satu-satu dulu.
+m Saya nak cerita sikit dulu. Faris minta saya belanja lagi. Saya cakap duit tak cukup. Lepas tu Haziq rakam saya.
+n Terima kasih beritahu cikgu, Amir. Kita boleh berhenti bila kamu perlukan masa. Sofea, Aiman, boleh tunggu di luar sekejap?
+- Aku tunggu di luar dengan Sofea. Seekor cicak kecil di dinding cuba menangkap nyamuk. Selepas tiga percubaan, nyamuk itu hinggap atas kepala dia.
+s Kau gelak apa?
+a Cicak tu… tak apalah. Tangan aku sampai sejuk nak tunggu giliran.
+- Bila pintu terbuka, Amir keluar dan duduk di sebelah Sofea. Cikgu Nadia tarik kerusi untuk aku. Kerusi tepi tingkap.`],
+['seat',228,183,'Kerusi',`
+n Aiman, cikgu nak dengar apa yang kamu nampak dan dengar sendiri. Kalau tak pasti, beritahu cikgu.
+~kantin=1 b Aku boleh cerita bahagian aku panggil Amir makan. Itu bahagian yang senang.
+~kantin=2 b Guru bertugas tentu dah beritahu apa yang berlaku. Tapi dia tak ada di padang petang tadi.
+~kantin=3 b Aku boleh ulang setiap perkataan Faris dengan mudah. Bila nak sebut apa yang aku cakap sendiri, tekak aku jadi kering.
+?lapor|Kerusi aku berdecit masa aku tarik nafas.|Ceritakan apa yang berlaku termasuk peranan aku.|Cuma ceritakan kejadian di kantin.|Minta kertas supaya aku boleh tulis semuanya.
+~lapor=1 a Di kantin, Faris minta Amir bayarkan air. Haziq rakam walaupun Amir dah suruh dia berhenti. Saya berdiri di belakang Amir.
+~lapor=1 ~kantin=1 a Saya ajak Amir beredar. Masa tu kaki kerusi mereka tindih tali beg dia.
+~lapor=1 ~kantin=2 a Saya panggil guru yang bertugas. Saya ingat Haziq dah padam video tu.
+~lapor=1 ~kantin=3 a Saya gelakkan dia, cikgu. Saya ejek dia sebab dia ada tiga ringgit je.
+~lapor=1 ~video=1 a Petang tadi Haziq tunjuk balik video tu. Saya suruh dia jangan kongsi. Dia kunci skrin, lepas tu saya tak nampak.
+~lapor=1 ~video=2 a Dekat padang dia tunjuk video yang sama. Saya dah catat masa dan siapa yang ada. Cikgu boleh tengok catatan saya.
+~lapor=1 ~video=3 a Saya cakap kalau tunjuk kat geng bola, tak apa. Lepas tu Haziq hantar kat tiga orang. Saya dah cuba tarik balik, tapi dah terlambat.
+~lapor=2 a Haziq rakam Amir kat kantin. Faris suruh dia bayar air. Amir cakap dia perlukan duit tu untuk bas.
+~lapor=2 b Aku berhenti kat situ. Cikgu tunggu. Risau juga kalau dia tanya pasal latihan petang tadi.
+~lapor=3 n Boleh. Ini kertas kosong. Tulis perkara pertama yang kamu ingat. Cikgu boleh tunggu.
+~lapor=3 - Aku tulis dari ketukan syiling pertama sampai Haziq cari beg Amir. Aku tulis juga apa yang aku sendiri cakap. Bahagian tu paling lama aku ambil masa.
+~jujur=1 a Saya tahu saya dah sakitkan hati Amir. Masa tu saya takut sangat kalau saya tak ikut, dia orang kenakan saya pula.
+~jujur=1 n Cikgu dengar. Kita akan bincang juga apa yang kamu buat. Sekarang ada apa-apa yang cikgu perlu tahu untuk bantu Amir?
+~jujur=1 ~video=3 a Haziq kata dia dah hantar pada tiga orang, cikgu. Saya tak nampak nama mereka.
+~jujur=1 ~video!3 a Haziq ada tunjuk video tu dekat padang, tapi saya tak pasti siapa lagi dah tengok. Saya tak ada salinan.
+~jujur!1 n Kalau teringat apa-apa lagi, cari cikgu. Kamu tak perlu siasat sendiri. Cikgu akan bercakap dengan guru yang bertugas.
+n Aiman, dari tadi kamu asyik pusing pensel tu. Ada lagi yang kamu nak cakap?
+a Kalau dulu saya pernah buat macam mereka juga… lepas tu saya pindah… macam mana saya nak betulkan balik?
+n Masih ada orang yang disalahkan atas apa yang kamu buat?
+a Ada. Kawan baik saya. Saya dah lama biar orang percaya cerita yang salah.
+n Kita boleh fikir macam mana nak betulkan cerita tu dengan guru lama kamu. Kamu nak jumpa cikgu lagi esok?
+- Aku angguk. Sebelum aku keluar, cikgu tulis waktu janji temu esok di belakang kad kecil. Aku selit kad tu di sebelah gambar kelas lama.`],
+['m',124,141,'Amir',`
+~trust+4 m Man, terima kasih sebab tunggu. Ibu aku dah dalam perjalanan. Esok Cikgu Nadia tunggu aku kat pagar.
+~trust-4 m Ibu aku tengah datang. Sekarang aku nak duduk dengan Sofea dulu.
+~kantin=3 ~ruang!2 a Mir, aku minta maaf sebab ejek kau tadi. Kau tak perlu jawab sekarang. Aku cuma nak kau tahu aku sedar apa aku buat.
+~kantin=3 ~ruang=2 a Aku takkan paksa kau terima maaf aku tadi. Esok aku betulkan apa aku cakap depan mereka.
+~kantin=3 m Aku dengar. Aku masih marah, Man.
+~kantin!3 ~video!3 a Baik. Kalau cikgu perlukan aku lagi esok, aku datang.
+~video=3 a Satu lagi, Mir. Aku yang cakap tak apa kalau Haziq kongsi dalam kumpulan. Aku salah. Aku akan pastikan cikgu tahu.
+~video=3 m Aku nak cikgu yang uruskan. Tolong jangan suruh mereka datang jumpa aku.
+m Kalau kau nampak beg aku, bagitahu cikgu ya. Aku paling risau pasal kucing kat zip tu. Adik aku ambil tiga malam nak jahit.
+~noteLib=1 a Aku nampak komik kau dalam majalah sekolah. Kapten yang dalam latihan tadi pun kau lukis, kan?
+~noteLib=1 m Ya. Aku lukis Kapten ada kawan kali ni. Selalunya dia terbang seorang.
+- Telefon pejabat berdering. Pengawal dah periksa padang, tapi beg Amir masih belum jumpa. Cikgu iring kami keluar bila ibu masing-masing tiba.
+b Dalam kereta, ibu tak tanya apa-apa dulu. Dia tekan suis penyaman udara dan hulur sebiji pau yang masih panas.`]
+],[
+['note',387,118,'Kad',`- Kad kecil di atas meja tertulis “Saya perlukan masa sebelum bercerita.” Di belakang ada ruang untuk nama dan cara paling selesa untuk dihubungi.
+b Aku ambil satu. Senang kalau ada hari yang aku susah nak mula bercakap.`,'Kad permintaan sesi peribadi.']
+]],
+['night','9.06 malam','Lukisan yang tertinggal',[239,222],[
+['y',145,161,'Alya',`
+~cat=1 y Abang! Kucing dalam gambar tu nampak macam tengah nyanyi lagu sekolah!
+~cat!1 y Abang lupa gambar kucing! Tak apa, Alya dah lukis kucing sendiri. Telinga dia macam roti tiga segi.
+~janji=1 a Nah, empat muka surat, seperti yang dijanjikan. Boleh abang lepas tugas basuh pinggan?
+~janji=2 a Cik pengarah, ikut arahan tadi abang dah lukis kawan untuk Oyen. Sekarang kita kena bagi dia nama.
+~janji=3 y Abang! Alya jumpa tiga helai yang hilang tu. Terselit dalam buku resipi ibu. Tapi kenapa muka surat terakhir kosong?
+~janji=3 y Jadi abang dah lukis hujung cerita yang baru ke?
+a Tadi kat sekolah abang jumpa komik pasal kucing juga. Abang pinjam sikit idea untuk sambungan Oyen. Cuba tengok bahagian ni.
+~komik=1 a Tengok sini. Mereka tekan butang sama-sama. Tiga, dua, satu…
+~komik=2 a Ini ikan pertama sampai bulan. Dia sampai dulu daripada kucing. Sebab dia boleh berenang dalam angkasa.
+~komik=3 a Yang ni mereka masih duduk dalam kotak. Mereka belum berani terbang, tapi mereka dah siap bekal untuk esok.
+y Abang, kenapa kawan Oyen diam je dari tadi?
+a Entah. Mungkin dia tak tahu nak cakap apa.
+y Tak apalah. Dia duduk sebelah pun dah cukup. Macam masa Alya takut guruh dulu. Abang pun duduk je.
+b Aku capai pensel. Dalam panel terakhir, aku rapatkan kedua-dua kucing itu sedikit. Ruang putih antara mereka tinggal selebar satu garis.`],
+['i',295,151,'Ibu',`
+~ayah=1 i Ayah kirim salam. Dia kata dia pun rindu. Hari Sabtu nanti dia nak bawa kamu tengok rumah dia.
+~ayah=2 - Aku dah telefon ayah tadi. Lima belas minit pertama kami bercakap pasal bola. Dua minit terakhir baru aku dapat cakap yang aku rindu.
+~ayah=3 i Ibu dah cakap dengan ayah kita tunggu dulu pasal Sabtu. Tak payah jawab malam ni.
+i Ibu tahu cikgu minta kamu jadi saksi. Dari dalam kereta tadi ibu nak tanya… kamu sendiri okey ke?
+?ibu|Di dapur, air dalam cerek mula mendidih.|“Aiman takut jadi macam dulu.”|“Boleh ibu duduk sini sekejap?”|“Esok kita cerita. Aiman penat.” 
+~ibu=1 i Takut orang kacau kamu macam dulu, Man?
+~ibu=1 a Itu satu. Tapi kali ni Aiman takut Aiman yang buat orang lain rasa macam tu. Macam yang jadi dengan kawan Aiman dulu.
+~ibu=1 i Terima kasih sebab cakap dengan ibu. Esok kalau kamu nak cerita pada cikgu, ibu boleh ikut.
+~ibu=2 - Ibu tutup suis cerek. Kami duduk tanpa bercakap sampai wap pada tingkap dapur hilang. Sekali-sekala bahu kami bersentuh.
+~ibu=2 i Ibu suka meja kecil ni. Senang nak duduk dekat dengan anak ibu.
+~ibu=3 i Boleh. Ibu kerja syif petang esok. Pagi nanti sarapan dengan ibu, ya?
+~ibu=3 b Aku angguk. Kali ini aku sendiri yang letak dua cawan di sebelah cerek untuk esok.
+- Selepas Alya tidur, aku buka buku lukisan lama. Dua nama di halaman pertama. Satu nama dah digosok sampai kertas jadi nipis.
+l R · 3 bulan lalu — Aku tak lukis gambar tu. Kau nampak sendiri masa dia orang tulis nama aku, kan?
+b Dulu, tiap kali aku lalu depan kelas, budak belakang tiru cara aku tergagap-gagap masa pembentangan. R saja yang selalu tunggu aku habis cakap.
+b Satu hari aku lukis karikatur cikgu. Mereka ketawa. Buat pertama kali, aku dapat duduk semeja dengan mereka waktu rehat.
+b Bila cikgu jumpa lukisan tu, nama R ada kat bawah. Aku boleh saja mengaku masa tu. Tapi aku duduk diam tengok dia dipanggil ke depan.
+~signature=1 b Kertas lut sinar dalam buku aku tu bukti siapa yang tiru tandatangan dia. Aku yang buat. R masih tak tahu.
+~signature!1 b Aku yang tiru tandatangan dia. Tiga bulan aku biar dia fikir orang lain yang buat.
+~kantin=3 b Dan hari ni aku dengar bunyi yang sama. Kali ni Amir yang kena. Aku pula yang gelak.
+~kantin!3 b Tadi aku cuba tolong Amir. Kalaulah masa R berpaling dan pandang aku dulu, aku pun berani macam tu.
+- Aku ambil kad janji temu tadi. Di bawah tulisan Cikgu Nadia aku tulis satu ayat untuk esok. “Saya yang lukis gambar tu.”`],
+['phone',386,137,'Telefon',`
+- 11.43 malam. Skrin telefon menyala. Ada mesej daripada Danish dan kumpulan kelas.
+~danish=1 v Kau orang pertama tanya aku okey ke masa aku tengah gelak. Terima kasih. Esok aku belanja satu karipap.
+~danish=2 v Esok kalau kau sampai awal, boleh tak kau teman aku pergi pusat sumber? Aku nak minta tukar gambar tu.
+~danish=3 v Pengawas dah balas. Dia nak cetak gambar baru. Aku tak sangka semudah tu bila ada orang teman.
+~video=3 z Sofea — Kalau ada yang terima video kantin, jangan sebarkan. Beritahu guru kelas secara peribadi, ya.
+~video!3 z Sofea — Esok bawa pensel warna untuk sambung komik. Danish, periksa belakang telinga dulu.
+~trust+4 ~video!3 w Man, ibu aku dah tahu. Dia duduk dengan aku sampai aku habis cerita. Jumpa esok.
+~trust+4 ~video=3 w Aku dah beritahu ibu pasal video tu. Esok aku nak jumpa cikgu dulu. Tolong beri aku masa.
+~trust-4 - Tiada mesej daripada Amir. Sofea cuma beritahu yang dia dah selamat sampai dan nak berehat.
+- 11.47 malam. Telefon bergetar sekali lagi.
+u Kau budak baru tu kan?
+u Esok jangan masuk tandas belakang blok C.
+@photo
+b Tiga jahitan putih. Kucing oren dengan sebelah mata lebih besar. Aku kenal beg itu.
+~bench=1 b Aku teringat benang putih atas bangku tadi. Dari padang ke Blok C jauh juga. Macam mana beg tu boleh sampai sana?
+?akhir|Gambar itu masih terbuka. Langkah pertama kau?|Panggil ibu dan tunjuk mesej itu sekarang.|Minta bantuan guru melalui saluran sekolah.|Simpan mesej dan tunggu sekejap.
+~akhir=1 a Bu? Maaf kejut ibu. Ada orang hantar gambar. Aiman rasa ini berkait dengan kes Amir tadi.
+~akhir=1 i Ibu tengok. Duduk sini dengan ibu. Kita akan hubungi pihak sekolah bersama. Jangan jawab nombor itu dulu.
+~akhir=2 q Cikgu, saya baru terima gambar beg Amir dan pesanan tentang Blok C. Saya tak akan ke sana. Boleh cikgu bantu kami?
+~akhir=2 - Belum ada balasan. Aku pergi ke dapur dan tunjukkan mesej itu pada ibu. Dia tarik kerusi supaya aku boleh duduk sebelah dia.
+~akhir=3 - Aku simpan mesej asal. Beberapa minit berlalu. Kali ini bila ibu lalu di depan pintu, aku panggil sebelum sempat dia tutup lampu.
+~akhir=3 a Bu, ada sesuatu yang Aiman nak tunjuk. Boleh masuk sekejap?
+~akhir=3 i Boleh, Man. Kita beritahu pihak sekolah sama-sama. Esok ibu hantar sampai pejabat.
+- Tiga titik muncul di bawah nombor yang tak aku kenali. Hilang. Muncul lagi.
+~ending=1 u Amir kata dia percaya kau. Tolong pastikan ada cikgu tunggu dia di pagar esok.
+~ending=2 u Pensel kuning yang ada huruf R tu… kenapa masih ada dengan kau?
+~ending=3 ~video=3 u Video kantin tu dah sampai kat aku. Kau nak diam je macam masa R kena dulu, Man?
+~ending=3 ~video!3 u Aku dengar apa kau cakap pasal tiga ringgit tu. Kau nak biar Amir tanggung sorang macam kau buat kat R?
+~ending=1 b Aku tunjukkan mesej kedua tu kepada ibu. Dalam kepala aku dah terbayang tempat aku nak tunggu esok. Sebelah Cikgu Nadia, dekat pagar.
+~ending=2 b Aku tengok pensel di atas meja. Goresannya halus sangat. Orang yang duduk sebelah aku pun belum tentu perasan.
+~ending=3 b Ibu letak telefon perlahan-lahan. “Man, siapa R?” Kali ni aku tarik kerusi dan mula dari awal.`]
+],[
+['note',84,110,'Buku',`- Sehelai kertas lut sinar terlekat pada kulit belakang buku. Ada satu tandatangan yang sama, disalin berulang kali sampai hampir serupa dengan yang asal.
+b Dua huruf pertama tu senang. Yang susah, lengkung halus di hujung nama dia. Aku masih ingat gerakan pensel tu.`,'Latihan meniru tandatangan.']
+]]]
+const endingNames=['','Di depan pagar','Pensel kuning','Gema lama']
+const endingLines=['','Amir dah pilih siapa yang dia mahu di sisinya esok. Siapa pula yang cuba memberi amaran kepada Aiman?','Nombor asing itu tahu tentang pensel Aiman. Adakah R yang menghantar gambar beg Amir?','Seseorang tahu apa yang berlaku di dua sekolah. Malam ini, Aiman mula menceritakan perkara yang disembunyikannya.']
+const closingMessage='Dibuli bukan salah kau. Ceritakan pada guru atau orang dewasa yang kau percaya. Kalau orang pertama tak membantu, cari orang lain.'
+function chapterLead(s){
+ const p=s.p
+ return ['',p.ayah===1?'Sepanjang perjalanan aku fikir ayah akan jawab apa. Bila ibu turunkan aku di pagar, baru aku sedar aku tak tahu kelas aku di blok mana.':'Ibu tunggu dalam kereta sampai aku lambai. Aku lambai dua kali. Sekali untuk ibu, sekali untuk budak yang dari tadi cuba panggil aku.',
+ p.peta===3?'Lepas perhimpunan aku hampir naik tangga yang ditutup. Nasib baik aku ingat pesan Amir. Masuk kelas, tinggal satu kerusi kosong dekat tengah.':'Lepas perhimpunan aku ikut peta Amir sampai ke kelas. Baru saja cikgu suruh aku perkenalkan diri, ada orang dari belakang tanya aku main bola ke tak.',
+ 'Danish dah pesan supaya aku cepat turun kalau nak makan. Aku toleh ke belakang. Amir masih di pintu kelas dengan Haziq.',
+ p.kantin===3?'Aku bawa sampul komik ke pusat sumber. Sepanjang jalan aku cuba ingat muka Amir sebelum aku gelak tadi.':'Sofea suruh aku tunggu di pusat sumber. Dari pintu aku nampak dia berjalan perlahan ikut langkah Amir.',
+ p.meja===3?'Faris hulur aku bib latihan. Pagi tadi kami kongsi satu meja. Sekarang aku asyik teringat meja lain di kantin.':'Aku tukar kasut dan turun ke padang untuk sesi pemilihan. Jurulatih panggil aku masuk kumpulan Faris. Amir letak beg di bangku sebelum pergi ke gelanggang.',
+ trust(p)>=4?'Aku tunggu sampai Amir sendiri ajak masuk. Sofea ketuk pintu. Dari dalam, suara cikgu minta kami tunggu sekejap sementara dia habiskan panggilan.':'Aku ikut Amir dan Sofea dari jauh. Sampai di bilik kaunseling, Sofea pegang pintu untuk aku. “Masuklah. Cikgu tunggu kita.”',
+ p.janji===3?'Aku belum sempat tukar baju lepas makan bila Alya datang berlari. Ada tiga helai kertas di tangan dia.':'Lepas makan, aku duduk di meja kecil sampai siap empat muka surat. Alya dah tunggu dengan kotak dan dua biji penutup botol untuk enjin kapal dia.'
+ ][s.ch]
+}
+const insertions={"0-2":[[1,1]],"2-2":[[5,2]],"3-0":[[0,2]],"3-2":[[7,2]],"5-0":[[0,1]],"5-1":[[8,3]],"6-1":[[5,6],[12,1],[16,1]],"6-2":[[2,1],[4,2]],"7-0":[[4,2]],"7-1":[[13,7]],"7-2":[[6,1],[20,1],[24,1],[26,1]]}
+function legacyLine(ch,index,side,ln){
+ if(side>=0)return ln
+ return (insertions[ch+'-'+index]||[]).reduce((n,[after,added])=>n+(ln>after?added:0),ln)
+}
+
+</script><script>
+// Tema asli • synth lo-fi, loceng lembut dan arpeggio
+let ac,step=0,theme='intro',nextBeat=0,mix
+const tracks={
+menu:[.36,[50,57,54,61,57,61,59,57,45,52,49,56,52,56,54,52,47,54,50,57,54,57,61,62,43,50,47,54,50,54,52,50],[74,0,0,69,73,0,71,69,0,64,0,0,66,0,0,0,71,0,73,0,74,0,78,0,76,0,0,71,74,0,0,0]],
+day:[.275,[48,55,59,64,55,62,59,55,45,52,60,64,52,60,64,67,41,48,57,60,64,60,57,53,43,50,59,62,65,62,59,50],[72,0,76,0,0,74,0,67,69,0,0,72,0,69,64,0,69,0,0,0,72,0,76,0,74,0,0,67,0,0,0,0]],
+dark:[.49,[45,52,57,52,45,52,59,52,41,48,57,48,41,48,59,48],[0,0,72,0,71,0,0,0,0,0,64,0,65,0,0,0,0,0,69,0,71,0,72,0,71,0,0,0,0,0,0,0]],
+soft:[.41,[43,50,55,59,62,59,55,50,40,47,55,59,62,59,55,47,36,43,52,55,59,55,52,43,38,45,54,57,62,57,54,45],[71,0,0,69,0,0,67,0,64,0,0,0,0,67,0,0,64,0,0,62,0,0,59,0,62,0,0,0,0,0,0,0]]
+}
+function soundStart(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();mix=ac.createGain();mix.connect(ac.destination);mix.gain.value=prefs.sound?1:0}if(ac.state!='running')ac.resume().catch(()=>{})}catch{}}
+function tone(note,d=.4,v=.045,k=0,w='sine'){
+if(!ac||!prefs.sound||document.hidden)return
+let t=ac.currentTime+k,o=ac.createOscillator(),gain=ac.createGain();o.type=w;o.frequency.value=440*2**((note-69)/12);o.connect(gain);gain.connect(mix)
+gain.gain.setValueAtTime(.00001,t);gain.gain.linearRampToValueAtTime(v,t+.014);gain.gain.exponentialRampToValueAtTime(.00001,t+d);o.start(t);o.stop(t+d+.03)}
+function ping(type){let ns=({win:[71,74,78,81],page:[79],sms:[83,88],bell:[78,74,78,74],bad:[51,47],ok:[74,78],foot:[35]})[type]||[67]
+ns.forEach((n,i)=>tone(n,type=='foot'?.08:type=='page'?.12:type=='bell'?2:.58,type=='page'?.016:.058,i*(type=='bell'?.31:.096),'sine'))}
+function music(key){if(theme!=key){theme=key;step=0;nextBeat=0}}
+setInterval(()=>{
+if(!ac||ac.state!='running'||!prefs.sound||document.hidden||!tracks[theme])return
+if(ac.currentTime<nextBeat-.08)return
+let [dt,seq,lead]=tracks[theme],n=seq[step%seq.length],b=lead[step%lead.length],t=Math.max(0,nextBeat-ac.currentTime)
+tone(n,1.8,.034,t,'triangle');tone(n+12,1.2,.014,t)
+if(step%8===0)tone(n-12,3.4,.054,t)
+if(b&&Math.floor(step/32)%4!=3){tone(b,2,.05,t);tone(b+12,.85,.012,t);tone(b,1.2,.012,t+dt*1.52)}
+step++;nextBeat=Math.max(ac.currentTime,nextBeat)+dt
+},45)
+
+</script><script>
+// Prolog • ruang berjalan dan watak dalam unit dunia 480 × 270
+const plans = [
+  // posisi mula, tiga sasaran utama, pemerhatian, batas utara, halangan
+  [[240,221], [[201,167],[119,202],[401,157]], [[312,119],[213,95]], 132, [[0,106,103,127],[387,102,93,67],[419,159,61,67]]],
+  [[231,239], [[146,193],[295,211],[230,166]], [[389,181],[65,177]], 173, [[0,163,109,26],[376,167,104,20]]],
+  [[206,222], [[300,174],[231,146],[132,176]], [[54,147],[365,218]], 124, [[183,100,114,42],[0,115,81,155],[400,108,80,162]]],
+  [[252,228], [[132,182],[256,151],[345,197]], [[367,134],[50,143]], 115, [[0,112,75,158],[399,112,81,158]]],
+  [[253,225], [[159,157],[320,165],[218,192]], [[55,129],[413,123]], 115, [[0,0,41,270],[440,0,40,270],[193,91,141,34]]],
+  [[184,223], [[202,152],[241,168],[327,197]], [[132,102],[377,141]], 109, []],
+  [[235,229], [[314,162],[130,131],[170,186]], [[425,113]], 136, [[378,115,102,45],[0,222,52,60],[412,217,68,58]]],
+  [[232,228], [[191,181],[317,177],[400,127]], [[218,114]], 150, [[0,130,82,145],[369,103,111,83]]]
+]
+function layoutStory(){
+  for(const [j,[spawn,goals,other]] of plans.entries()){
+    chapters[j][3]=spawn
+    for(const [i,coords] of [goals,other].entries()) coords.forEach(([x,y],k)=>{
+      const o=chapters[j][i+4][k]; o[1]=x; o[2]=y
+    })
+  }
+}
+layoutStory()
+const grounds=[$('pagi'),$('petang')], atlas=$('pelakon'),tileMemo=new Map()
+const frames=[
+[107,6,166,296],[397,6,171,304],[683,6,174,296],[972,6,174,296],
+[110,317,166,300],[395,317,170,303],[685,317,165,300],[965,317,201,300],
+[106,631,173,306],[394,622,173,314],[696,633,149,301],[969,631,178,306],
+[102,941,176,313],[367,945,233,306],[681,1004,194,224],[946,983,232,246]]
+const unitId={m:6,d:7,s:8,f:9,h:10,n:11,i:12,y:13,cat:14,foundBag:15}
+const heights={s:49,n:53,i:52,y:39,m:47,f:51,d:48,h:49,a:50,cat:24,foundBag:25}
+const mood=['#ffdfa0','#ffb34c','#ffe18c','#a7ffc6','#ffe6a7','#f8d874','#ffa46c','#bae5ff']
+base.width=960;base.height=540
+let worldReady=false,worldNum=0
+function buildMap(id){
+  const j=worldNum=S.ch
+  blocks=plans[j][4]
+  const bg=grounds[j>>2],cv=base.getContext('2d')
+  worldReady=bg.naturalWidth>0
+  if(!worldReady){cv.fillStyle='#1b3241';cv.fillRect(0,0,960,540);return}
+  cv.imageSmoothingEnabled=true;cv.imageSmoothingQuality='high'
+  cv.drawImage(bg,(j%2)*836+3,(j%4>=2?471:0)+3,830,464,0,0,960,540)
+  // Cahaya pada lantai dan bayang di tepi latar
+  const vignette=cv.createRadialGradient(480,273,175,480,280,605)
+  vignette.addColorStop(0,'#12183300');vignette.addColorStop(1,'#0e173b48')
+  cv.fillStyle=vignette;cv.fillRect(0,0,960,540)
+  if(j===2){cv.textAlign='center';cv.fillStyle='#e5ebcc';cv.font='italic 700 23px serif';cv.fillText('4 Amanah',475,77);cv.fillStyle='#ffddab';cv.fillRect(424,84,103,2)}
+}
+function ellipse(x,y,w,h,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,Math.PI*2);ctx.fill()}
+function tile(idx,hh){
+  let key=idx+'-'+hh
+  if(tileMemo.has(key))return tileMemo.get(key)
+  if(!atlas.naturalWidth)return null
+  let [sx,sy,w,h]=frames[idx],img=document.createElement('canvas')
+  img.width=Math.round(hh*w/h)*2;img.height=hh*2
+  const c=img.getContext('2d')
+  c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high'
+  c.drawImage(atlas,sx,sy,w,h,0,0,img.width,img.height);tileMemo.set(key,img)
+  return img
+}
+function drawUnit(o,t,moving){
+ let [id,x,y]=o,hero=id==='a',h=heights[id]
+ if(!h){
+   if(id==='ball'&&S.idx<=1)ball(x,y)
+   if(id==='card'&&S.idx<=1){
+    ctx.save();ctx.translate(230,107)
+    for(let k=0;k<4;k++){
+     ctx.rotate(k%2===0?-.1:.1);const x=(k%2)*11-10,y=(k>>1)*7-8
+     box(x,y,9,6,paper,'#623724');r(x+2,y+1,5,3,k%2?'#c68943':'#62988a')
+    }
+    ctx.restore()
+   }
+   return
+ }
+ let idx=unitId[id],flip=hero&&S.dir==1
+ if(hero){
+   const z=Math.floor(t/(running()?88:135))%4
+   idx=S.dir===2?4:S.dir===0?0:2
+   if(moving&&z%2&& !prefs.still){idx++;if(z===3&&(S.dir===0||S.dir===2))flip=true}
+ }
+ let sp=tile(idx,h)
+ if(!sp)return
+ const w=sp.width/2
+ x=Math.round(2*x)/2;y=Math.round(2*y)/2
+ const looking=mode==='walk'&&[task(),...bonus()].includes(o)
+ ellipse(x,y-1,w*.58,4.1,'#22152b40');ellipse(x,y-1,w*.39,2.6,'#1911295e')
+ if(hero&&mode==='walk'){ctx.beginPath();ctx.ellipse(x,y-1,17,5,0,0,Math.PI*2);ctx.strokeStyle='#fffde5df';ctx.lineWidth=1.15;ctx.stroke()}
+ if(looking&&o===nearby()&&o!==task()){ctx.beginPath();ctx.ellipse(x,y-1,16,4,0,0,Math.PI*2);ctx.strokeStyle='#74ffe0';ctx.lineWidth=1.1;ctx.stroke()}
+ ctx.save()
+ ctx.translate(x,y)
+ if(flip)ctx.scale(-1,1)
+ let rise=prefs.still?0:hero&&moving?(idx%2===1?1.25:0):Math.sin(t*.0027+x)*.5
+ ctx.drawImage(sp,-w/2,-h-rise,w,h)
+ ctx.restore()
+}
+function blocked(x,y){
+ if(x<15||x>465||y<plans[S.ch][3]||y>255)return true
+ if(blocks.some(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h))return true
+ return actors().some(([k,a,b])=>heights[k]&&Math.abs(x-a)<18&&Math.abs(y-b)<11)
+}
+function actors(){return chap()[4].concat(chap()[5])}
+function walkable(x,y){
+ if(!blocked(x,y))return [x,y]
+ let d=Infinity,b=chap()[3]
+ for(let a=16;a<=464;a+=4)for(let k=108;k<=252;k+=4)if(!blocked(a,k)){
+ let n=(x-a)**2+(y-k)**2;if(n<d){d=n;b=[a,k]}}
+ return b
+}
+function render(t,walked){
+ if(!worldReady)buildMap()
+ ctx.setTransform(2,0,0,2,0,0)
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='medium'
+ if(mode==='read'||mode==='choose'||mode==='mini'){
+   let [_,x,y]=eventNow()
+   let cx=Math.max(173,Math.min(307,(x+S.x)*.5)),cy=Math.max(99,Math.min(171,y+9))
+   ctx.scale(1.39,1.39);ctx.translate(172.65-cx,97.1-cy)
+ }
+ ctx.drawImage(base,0,0,480,270)
+ if(move&&!move.spot){ellipse(move.tx,move.ty,7,3,'#ffffffc0');ellipse(move.tx,move.ty,5,2,'#eb924c')}
+ let heroX=S.x,heroY=S.y
+ if(mode==='read'||mode==='choose'||mode==='mini'){
+   const [id,x,y]=eventNow()
+   if(heights[id]&&Math.abs(x-S.x)<24){
+     let left=x<60?false:(x>410||S.x<x)
+     heroX=x+(left?-29:29);heroY=y+5
+     if(blocked(heroX,heroY))heroX=x+(left?29:-29)
+   }
+ }
+ let group=actors().concat([['a',heroX,heroY]]).sort((a,b)=>a[2]-b[2])
+ for(let o of group)drawUnit(o,t,walked)
+ if(!prefs.still)for(let i=0;i<20;i++){
+   const x=(i*79+t*.006)%480,y=(i*51-t*.004%270+270)%270
+   ctx.globalAlpha=.32+.3*Math.sin(i+t*.002)
+   r(x,y,1+i%2,1,mood[S.ch])
+ }
+ ctx.globalAlpha=1
+ if(mode==='read'&&((S.ch===3&&S.idx===1)||(S.ch===7&&S.idx===2)))r(0,0,480,270,'#1915443a')
+ if(mode==='walk')refreshAction()
+}
+
+
+</script><script>
+// Kawalan sentuh, analog, butang arah dan papan kekunci
+const pads=['Joystick','Butang arah','Sentuh']
+const helpPads=[
+ 'Seret joystick kiri untuk berjalan. Tahan B untuk berlari. Tekan A untuk berinteraksi.',
+ 'Tekan anak panah untuk berjalan. Tahan B untuk berlari. Tekan A untuk berinteraksi.',
+ 'Sentuh lantai untuk berjalan atau pilih tanda di atas watak untuk terus ke sana.'
+]
+const control={pointer:null,run:null,dx:0,dy:0}
+function padId(){return Number.isInteger(prefs.pad)?prefs.pad:0}
+function padChoices(){return '<div class="controller-title">Kawalan</div><div class="padChoose">'+pads.map((s,i)=>bt('pad'+i,s,['joy','pad','tap'][i],i===padId()?'chosen':'')).join('')+'</div><small>'+helpPads[padId()]+'</small>'}
+function gamePoint(e){const b=app.getBoundingClientRect();return [(rot?e.clientY-b.top:e.clientX-b.left)/scale,(rot?b.right-e.clientX:e.clientY-b.top)/scale]}
+function running(){return control.run!==null||keys.shift}
+function resetPad(){keys={};control.pointer=control.run=null;control.dx=control.dy=0
+ const thumb=$('thumb');if(thumb)thumb.style.transform=''
+ document.querySelectorAll('.pressed').forEach(b=>b.classList.remove('pressed'))
+}
+function talkable(){return [task(),...bonus()]}
+function nearby(){
+  let chosen=null,best=46
+  for(const o of talkable()){const d=Math.hypot(o[1]-S.x,o[2]-S.y)
+    if(d<best){best=d;chosen=o}}
+  return chosen
+}
+function focusObject(){return nearby()||task()}
+function refreshAction(){
+ if(!$('interact'))return
+ const o=focusObject(), near=nearby()!==null
+ const action=(near?(o[0].length===1?'Bual':'Lihat'):'Tuju')+' · '+o[3]
+ if($('interact').textContent!==action)$('interact').textContent=action
+}
+function pin(o,index){
+ const [id,x,y,name]=o,extra=index!==0
+ const top=Math.max(84,2*(y-(heights[id]||({bag:34,card:35}[id])||10))-49)
+ return '<button class="pin '+(extra?'extra':'goalPin')+'" data-do="pin'+index+'" aria-label="'+(extra?'Teroka ':'Misi ')+name+'" style="left:'+Math.min(894,Math.max(62,x*2))+'px;top:'+top+'px"><span>'+icon(extra?'look':'star')+name+'</span></button>'
+}
+function controlUI(){
+ if(padId()===2)return ''
+ return '<div class="controller"><div id="pad" class="'+(padId()===1?'dpad':'stick')+'" role="group" aria-label="'+pads[padId()]+'">'+
+ ['Atas','Kanan','Bawah','Kiri'].map((x,i)=>'<i aria-label="'+x+'" data-dir="'+i+'" style="--a:'+90*i+'deg">'+icon('chev')+'</i>').join('')+
+ '<div id="thumb"></div></div></div><div class="ab"><button id="sprint" aria-label="Tahan untuk berlari">B</button><small>Lari</small><button id="act" aria-label="Interaksi" data-do="interact">A</button><div id="interact"></div></div>'
+}
+function wirePad(){
+ const pad=$('pad'),sprint=$('sprint')
+ if(!pad)return
+ function update(e){
+   if(control.pointer!==e.pointerId||pane||mode!=='walk')return
+   const [x,y]=gamePoint(e),b=pad.getBoundingClientRect(),center=gamePoint({clientX:b.left+b.width/2,clientY:b.top+b.height/2})
+   let dx=x-center[0],dy=y-center[1],l=Math.hypot(dx,dy),analog=padId()===0
+   if(analog){
+     const k=Math.min(1,45/(l||1));$('thumb').style.transform='translate('+(dx*k)+'px,'+(dy*k)+'px)'
+     const p=Math.min(1,Math.max(0,(l-6)/32))
+     control.dx=dx*p/(l||1);control.dy=dy*p/(l||1)
+   }else{
+     let x=l>14&&Math.abs(dx)>=Math.abs(dy)*.65?Math.sign(dx):0
+     let y=l>14&&Math.abs(dy)>=Math.abs(dx)*.65?Math.sign(dy):0
+     control.dx=x;control.dy=y
+   }
+   const flags=[control.dy<-.24,control.dx>.24,control.dy>.24,control.dx<-.24]
+   pad.querySelectorAll('i').forEach((v,i)=>v.classList.toggle('pressed',flags[i]))
+ }
+ pad.onpointerdown=e=>{
+  if(control.pointer!==null||pane)return;e.preventDefault();move=null;control.pointer=e.pointerId;pad.setPointerCapture(e.pointerId);update(e)
+ }
+ pad.onpointermove=update
+ pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{
+  if(control.pointer!==e.pointerId)return
+  control.pointer=null;control.dx=control.dy=0
+  $('thumb').style.transform='';pad.querySelectorAll('i').forEach(n=>n.classList.remove('pressed'))
+ }
+ sprint.onpointerdown=e=>{if(control.run===null&&!pane){e.preventDefault();control.run=e.pointerId;sprint.setPointerCapture(e.pointerId);sprint.classList.add('pressed')}}
+ sprint.onpointerup=sprint.onpointercancel=sprint.onlostpointercapture=e=>{if(e.pointerId===control.run){control.run=null;sprint.classList.remove('pressed')}}
+ refreshAction()
+}
+function requestEvent(o){
+ if(!o||mode!=='walk'||pane)return
+ resetPad()
+ if(Math.hypot(o[1]-S.x,o[2]-S.y)<=46){move=null;S.side=chap()[5].indexOf(o);S.ln=0;S.dir=S.x<o[1]?1:3;read();return}
+ goTo(o)
+}
+function goTo(o){
+ let x=o[1],y=o[2]
+ let choices=[[x-31,y+3],[x+31,y+3],[x-27,y+21],[x+27,y+21],[x+28,y-18],[x-28,y-18]].map(v=>walkable(...v))
+ let dest=choices.sort((a,b)=>Math.hypot(a[0]-S.x,a[1]-S.y)-Math.hypot(b[0]-S.x,b[1]-S.y))[0]
+ route(dest[0],dest[1],o)
+}
+canvas.onpointerdown=e=>{
+ if(pane||mode!=='walk'||control.pointer!==null)return
+ let [x,y]=gamePoint(e);x/=2;y/=2
+ let o=talkable().find(v=>Math.abs(x-v[1])<23&&v[2]-y>=-8&&v[2]-y<(heights[v[0]]||23)+9)
+ if(o)requestEvent(o);else route(x,y)
+}
+function stepMove(dt){
+ let dx=+(keys.d||keys.arrowright||0)-+(keys.a||keys.arrowleft||0)+control.dx
+ let dy=+(keys.s||keys.arrowdown||0)-+(keys.w||keys.arrowup||0)+control.dy
+ let budget=dt*(running()?158:move?112:82)
+ const oldX=S.x,oldY=S.y
+ if(dx||dy){
+  move=null;const l=Math.max(1,Math.hypot(dx,dy))
+  while(budget>0){
+   let d=Math.min(budget,2.2)/l
+   if(!blocked(S.x+dx*d,S.y))S.x+=dx*d
+   if(!blocked(S.x,S.y+dy*d))S.y+=dy*d
+   budget-=2.2
+  }
+ }else if(move){
+  while(move.path.length&&budget>0){
+    let [x,y]=move.path[move.path.length-1];dx=x-S.x;dy=y-S.y;let d=Math.hypot(dx,dy)
+    if(d<=budget){S.x=x;S.y=y;budget-=d;move.path.pop()}else{S.x+=dx*budget/d;S.y+=dy*budget/d;budget=0}
+  }
+  if(!move.path.length){
+    let o=move.spot;move=null
+    if(o&&Math.hypot(o[1]-S.x,o[2]-S.y)<58){
+     S.side=chap()[5].indexOf(o);S.ln=0;S.dir=S.x<o[1]?1:3;read();return false
+    }else if(o)toast('Cuba dekati '+o[3]+' dari sebelah lain.')
+  }
+ }
+ if(dx||dy)S.dir=Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?0:2
+ return oldX!==S.x||oldY!==S.y
+}
+addEventListener('blur',resetPad);addEventListener('resize',resetPad)
+document.addEventListener('visibilitychange',resetPad)
+
+
+</script><script>
+// Iklan pilihan menggunakan grafik Lari Oyen! 1.2.2 milik PixelKarya.
+function oyPoster(atGate=false){
+ return '<button data-do="oyen" class="cross '+(atGate?'onWall':'atHome')+'" aria-label="Iklan Lari Oyen! Cuba demo"><canvas id="adArt" width="400" height="184"></canvas><span class="adlabel">IKLAN</span>'+(atGate?'':'<span class="adlink">'+icon('play')+'Cuba demo</span>')+'</button>'
+}
+function displayPoster(){
+ const cv=$('adArt'), sheet=$('oyenSheet'),logo=$('oyenLogo')
+ if(!cv)return
+ if(!sheet.naturalWidth||!logo.naturalWidth){
+   if(!sheet.complete)sheet.addEventListener('load',displayPoster,{once:true})
+   if(!logo.complete)logo.addEventListener('load',displayPoster,{once:true})
+   return
+ }
+ const q=cv.getContext('2d')
+ q.imageSmoothingEnabled=false
+ q.drawImage(sheet,0,20,640,332,0,0,400,184)
+ q.drawImage(sheet,64,364,64,54,2,23,154,130)
+ q.drawImage(logo,130,17,266,122)
+}
+let demo=null
+function showOyen(){
+ if(S)save()
+ move=null;resetPad()
+ const open=window.Suara&&window.Suara.oyenReady&&Suara.oyenReady()
+ show('oyen','Lari Oyen! &nbsp; · &nbsp; PixelKarya','<div class="promo"><button class="demoView" data-do="demoJump" aria-label="Lompat"><canvas width="640" height="360" id="demoCanvas"></canvas></button><aside class="stack"><div class="eyebrow">IKLAN · DEMO</div><h2 id="demoTitle">Senja KL</h2><p id="demoInfo">Lepasi lima kon dan kutip syiling. Tekan dua kali untuk lompat lebih tinggi.</p>'+bt('demoJump','Cuba sekarang','play','gold jumpBtn')+(open?bt('oyenLaunch','Buka Lari Oyen!','expand'):'')+bt('close','Kembali ke SUARA','back')+'</aside></div>',893)
+ demo={started:false,t:0,y:0,v:0,j:0,points:0,hit:[],got:[],over:false,prev:0}
+ drawOyen()
+}
+function oyJump(){
+ if(!demo||pane!=='oyen')return
+ if(demo.over)showOyen()
+ if(!demo.started){
+  demo.started=true
+  $('demoTitle').textContent='0 / 5 kon'
+  $('demoInfo').textContent='Tekan skrin atau butang Lompat. Kau boleh lompat dua kali.'
+  pop.querySelector('.jumpBtn').innerHTML=icon('play')+'Lompat'
+  demo.prev=performance.now()
+  requestAnimationFrame(demoStep)
+  return
+ }
+ if(demo.j<2){demo.j++;demo.v=486;ping('page')}
+}
+function demoStep(ts){
+ if(!demo||pane!=='oyen'||demo.over||!demo.started)return
+ const d=demo,dt=Math.min(.042,Math.max(0,(ts-d.prev)/1000))
+ d.prev=ts;d.t+=dt
+ d.v-=1250*dt;d.y+=d.v*dt
+ if(d.y<=0){d.j=0;d.y=0;d.v=0}
+ let num=0
+ for(let i=0;i<5;i++){
+  const x=oyX(i),px=x-121,h=94+i%2*34
+  if(Math.abs(px)<30&&d.y<28&&!d.hit.includes(i)){d.hit.push(i);ping('bad')}
+  if(Math.abs(px)<39&&Math.abs(d.y+28-h)<44&&!d.got.includes(i)){d.got.push(i);ping('ok')}
+  if(x<86)num++
+ }
+ $('demoTitle').textContent=(num-d.hit.filter(i=>i<num).length)+' / 5 kon'
+ if(num===5){
+  d.over=true
+  $('demoInfo').textContent='Kau kutip '+d.got.length+' syiling! Dalam Lari Oyen!, cuba juga laluan Pulau Pinang dan Tanah Rata.'
+  pop.querySelector('.jumpBtn').innerHTML=icon('play')+'Cuba lagi'
+  ping('win')
+ }else requestAnimationFrame(demoStep)
+ drawOyen()
+}
+function oyX(i){return Math.round(596+385*i-221*demo.t)}
+function drawOyen(){
+ const cv=$('demoCanvas')
+ if(!cv)return
+ const q=cv.getContext('2d'),a=$('oyenSheet'),d=demo
+ q.imageSmoothingEnabled=false
+ q.drawImage(a,0,0,640,360,0,0,640,360)
+ let shift=Math.floor(d.t*221%640)
+ for(let x of [-shift,640-shift])q.drawImage(a,0,300,640,60,x,300,640,60)
+ q.fillStyle='#2518349c';q.beginPath();q.ellipse(117,305,43,5,0,0,Math.PI*2);q.fill()
+ const frame=d.j?(d.v>0?6:7):Math.floor(d.t*10)%6
+ q.drawImage(a,64*frame,364,64,54,56,Math.round(222-d.y),96,81)
+ if(!d.started){
+  q.drawImage($('oyenLogo'),88,6,464,213)
+  q.drawImage(a,514,368,28,31,478,253,45,50)
+  for(let i=0;i<3;i++)q.drawImage(a,553,368,26,26,242+i*56,243-i%2*21,33,33)
+ }else{
+  for(let i=0;i<5;i++){
+   const x=oyX(i);if(x>672||x< -36)continue
+   if(!d.hit.includes(i))q.drawImage(a,514,368,28,31,x-19,260,38,42)
+   if(!d.got.includes(i))q.drawImage(a,553,368,26,26,x-16,301-(94+i%2*34)-16,32,32)
+  }
+  q.fillStyle='#171a37e6';q.fillRect(15,15,106,42);q.fillStyle='#ffe5a2';q.font='bold 23px Nun, sans-serif';q.fillText(d.got.length+' / 5',60,44)
+  q.drawImage(a,553,368,26,26,24,21,30,30)
+ }
+}
+addEventListener('keydown',e=>{
+ if(pane==='oyen'&&[' ','ArrowUp','Enter'].includes(e.key)&&!e.repeat){e.preventDefault();oyJump()}
+})
+
+
+</script><script>
+'use strict'
+const app=$('app'),main=$('main'),scene=$('scene'),pop=$('popup'),intro=$('intro'),vid=$('introVid')
+const icons={
+joy:'M6 6H18Q21 6 22 17Q22 22 16 16H8Q2 22 2 17Q3 6 6 6ZM8 9V13M6 11H10M15 12H15.4M18 10H18.4',
+chev:'M5 15L12 8L19 15',pad:'M9 3H15V9H21V15H15V21H9V15H3V9H9Z',
+tap:'M8 13V5Q10 2 12 5V11L18 12Q21 12 20 17L18 21H10L4 14Q4 11 8 13Z',
+look:'M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21',
+down:'M12 3V15M6 10L12 16L18 10M4 17V21H20V17',next:'M9 5L16 12L9 19',
+
+play:'M7 4L20 12L7 20Z',sound:'M3 9H7L12 5V19L7 15H3Z M16 8Q20 12 16 16M19 5Q26 12 19 19',
+mute:'M3 9H7L12 5V19L7 15H3Z M16 9L22 15 M22 9L16 15',more:'M3 5H21M3 12H21M3 19H21',
+expand:'M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15',
+heart:'M12 21L3 12C-2 4 7 1 12 7C17 1 26 4 21 12Z',help:'M12 2L21 6V12Q21 18 12 22Q3 18 3 12V6Z M8 12H16M12 8V16',
+book:'M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20',
+back:'M20 12H4M11 5L4 12L11 19',x:'M5 5L19 19M5 19L19 5',pause:'M8 5V19M16 5V19',
+new:'M12 4V20M4 12H20',list:'M9 5H22M9 12H22M9 19H22M3 5H4M3 12H4M3 19H4',
+save:'M4 3H16L21 8V21H3V3ZM8 3V9H16V3M8 20V14H16V20',
+chat:'M3 4H21V17H11L5 21V17H3ZM7 9H17M7 13H13',
+star:'M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8Z',
+home:'M2 11L12 2L22 11H19V21H5V11ZM10 21V14H14V21',
+check:'M3 13L9 19L21 5',ball:'M12 2A10 10 0 1 0 12.01 2ZM12 7L17 11L15 16H9L7 11ZM12 7V2M17 11L22 9M7 11L2 9M9 16L6 20M15 16L18 20',
+key:'M10 12L20 2M15 7L18 10M18 4L21 7M7 11A5 5 0 1 0 7.01 11Z',
+pen:'M4 16L17 3L21 7L8 20L3 21ZM14 6L18 10',
+bag:'M8 6V3H16V6M5 6H19V21H5ZM8 13H16V18H8ZM2 12V18M22 12V18',
+umbrella:'M2 12C2 0 22 0 22 12ZM12 3V19Q10 23 8 19',
+settings:'M3 6H7M11 6H21M3 18H13M17 18H21M7 3H11V9H7ZM13 15H17V21H13Z'}
+function icon(i){return i?'<svg viewBox="0 0 24 24" aria-hidden="true" fill="'+(i=='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>':''}
+const bt=(id,t,i='',c='',label='')=>'<button data-do="'+id+'" class="'+c+'" '+(label?'aria-label="'+label+'"':'')+'>'+icon(i)+t+'</button>',sq=(id,i,l)=>bt(id,'',i,'square',l)
+let scale,rot
+function resize(){let w=innerWidth,h=innerHeight;rot=w<h;if(rot)[w,h]=[h,w];scale=Math.min(w/960,h/540);app.style.transform=(rot?'rotate(90deg) ':'')+'scale('+scale+')'}
+addEventListener('resize',resize);resize()
+let cache={},durable=true
+function get(k,d=null){try{return JSON.parse(localStorage.getItem('suara.v1.'+k))??d}catch{return cache[k]??d}}
+function put(k,v){cache[k]=JSON.parse(JSON.stringify(v));try{localStorage.setItem('suara.v1.'+k,JSON.stringify(v))}catch{durable=false}}
+let prefs=get('prefs',{sound:true,big:false,fast:false,still:false}),mode='intro',S=null,slot='utama',pane='',returnTo='',lastTick=0,timer,frame=0,mini=null,move=null,keys={},hiddenTip=false
+function apply(){app.classList.toggle('big',prefs.big);app.classList.toggle('still',prefs.still);if(mix)mix.gain.value=prefs.sound?1:0;vid.muted=!prefs.sound;put('prefs',prefs)}
+apply()
+function toast(msg){$('toast').innerText=msg;$('toast').style.opacity=1;clearTimeout(timer);timer=setTimeout(()=>$('toast').style.opacity=0,2400)}
+function show(p,title,body,wide=674,close='close'){resetPad();pane=p;pop.innerHTML='<div class="shade"><article class="panel" style="width:'+wide+'px"><header><h2>'+title+'</h2>'+sq(close,'x','Tutup')+'</header><section class="stack">'+body+'</section></article></div>';keys={}}
+function leave(){pop.innerHTML='';pane=''}
+function avatar(k){let j='amdsfhniy'.indexOf(k);return j<0?'':'<div class="avatar" style="background-position:'+(j%3*50)+'% '+Math.floor(j/3)*50+'%"></div>'}
+let introDone=false
+function begin(){if(introDone)return;soundStart();$('begin').style.display='none';$('skip').style.display='block';vid.play().catch(finishIntro)}
+function finishIntro(){if(introDone)return;introDone=true;vid.pause();intro.style.display='none';menu()}
+$('skip').onclick=finishIntro;$('begin').onclick=begin;vid.onended=finishIntro;vid.onerror=finishIntro
+function logo(){
+let logo=$('logo'),p=logo.getContext('2d')
+const letters={S:['01111110','11111111','11000000','11000000','11111110','01111111','00000011','00000011','11111111','01111110'],U:['11000011','11000011','11000011','11000011','11000011','11000011','11000011','11000011','11111111','01111110'],A:['00111100','01111110','11100111','11000011','11000011','11111111','11111111','11000011','11000011','11000011'],R:['11111110','11111111','11000011','11000011','11111111','11111110','11011100','11001110','11000111','11000011']}
+for(let [b,o,color] of [[4,2,'#0c1430'],[2,0,'#11172a'],[3,0,'#b54534'],[2,0,'#e4773a'],[0,0,null]]){
+;[...'SUARA'].forEach((k,i)=>letters[k].forEach((row,y)=>[...row].forEach((v,x)=>{
+if(v=='1'){p.fillStyle=color||(y<5?'#fff7d3':y<8?'#ffdf98':'#ffc56a');p.fillRect(3+2*(i*9+x)-o,3+2*y+b-o,2+2*o,2+2*o)}})))}
+}
+function menu(){resetPad();
+if(S)save();S=null;mode='menu';mini=move=null;leave();music('menu');scene.innerHTML='';canvas.style.display='none';$('cover').style.display='block';$('toast').style.opacity=0
+let s=get('utama')
+let first=bt(s?'resume':'new',(s?s.done?'Lihat penutup':'Sambung cerita':'Mula bermain')+icon('next'),'play','gold primary')
+main.innerHTML='<div class="launch"><div class="studioName"><i></i>PIXELKARYA™<i></i></div><canvas id="logo" aria-label="SUARA" class="word" width="94" height="28"></canvas><div class="sub">DI SEBALIK SENYUMAN</div><div class="menuitems">'+first+bt('more','Menu cerita','book')+bt('settings','Tetapan','settings')+'</div></div><div class="right">'+sq('sound',prefs.sound?'sound':'mute','Bunyi')+(!window.Suara?sq('expand','expand','Skrin penuh'):'')+'</div><footer>'+bt('help','Kau tidak sendiri','help','supporthelp')+bt('donate','Sumbangan','heart','support')+'<small>ALPHA &nbsp; 0.2.0</small></footer>'+Array.from({length:15},(_,i)=>'<i class="dust" style="left:'+((i*239)%914)+'px;top:'+(139+i*29%400)+'px;animation-delay:-'+(i*.83)+'s"></i>').join('')
+main.insertAdjacentHTML('beforeend',oyPoster());displayPoster();logo()}
+
+function more(){let u=get('utama'),v=get('ulang');show('more','Menu cerita','<div class="row">'+avatar('a')+'<div class="stack"><span class="mono">PROLOG &nbsp; / &nbsp; ±30 MINIT</span><h2>Budak Baharu</h2><small>Musim 1 · Di Sebalik Senyuman</small></div></div><div class="grid">'+(u?bt('resume','Simpanan utama','play','gold')+bt('again','Main semula','new'):bt('new','Mula bermain','play','gold'))+(v?bt('replay','Sambung ulangan','play'):'')+(get('manual')?bt('load','Muat simpanan','save'):'')+bt('episodes','Senarai episod','list')+bt('history','Diari & penutup','book')+bt('feedback','Nilai alpha','chat')+bt('credits','Kredit & privasi','star')+'</div>',700)}
+function episodes(){show('episodes','Musim 1 • Di Sebalik Senyuman','<div class="info"><h3>00 &nbsp; Budak Baharu</h3><p>Prolog boleh dimainkan dalam alpha ini.</p></div><small>Rancangan episod penuh • belum tersedia</small>'+['Budak Baharu','Sekadar Gurauan','Duit Rehat','Di Sebalik Skrin','Kawan atau Lawan','Rumah Bukan Syurga','Tiada Siapa Percaya','Retak','Kebenaran','SUARA'].map((x,i)=>'<div>'+(i+1).toString().padStart(2,'0')+' &nbsp; '+x+'</div>').join(''),640,'more')}
+function settings(){
+show('settings','Tetapan',padChoices()+'<div class="grid toggles">'+[['sound','Audio'],['fast','Teks segera'],['big','Teks besar'],['still','Kurang gerakan']].map(([k,t])=>bt(k,t+'<i></i>','',prefs[k]?'on':'')).join('')+'</div><small>Komputer · WASD / anak panah untuk berjalan, Shift untuk lari dan Enter untuk berinteraksi.</small>',730)}
+function quickSettings(){show('quick','Pilih kawalan',padChoices()+bt('close','Teruskan','play','gold'),675)}
+
+function pause(){if(!S)return;save();show('pause','Jeda &nbsp; · &nbsp; '+locations[chap()[0]],'<small>'+chap()[1]+' · '+timeStr(S.secs)+' · '+(slot=='ulang'?'Ulangan':'Cerita utama')+'</small><div class="grid">'+bt('close','Teruskan','play','gold')+bt('journal','Diari Aiman','book')+bt('save','Simpan manual','save')+bt('settings','Tetapan','settings')+bt('help','Kau tidak sendiri','help','teal')+bt('home','Menu utama','home')+'</div>')}
+function journal(s){let ends=get('ends',[]),seen=s?Object.entries(s.log):[]
+show('journal','Diari Aiman',s?'<div class="info"><h3>'+chapters[s.ch][2]+'</h3><p>'+seen.length+' pilihan &nbsp; · &nbsp; '+s.found.length+' penemuan &nbsp; · &nbsp; '+timeStr(s.secs)+'</p></div>'+achievements(s)+inbox(s)+gallery(ends)+'<h3>Keputusan terkini</h3>'+(!seen.length?'<small>Belum ada pilihan.</small>':seen.reverse().map(([k,v])=>'<div class="info"><small>'+v.q+'</small><p>'+v.ans+'</p></div>').join(''))+'<h3>Penemuan</h3>'+(s.found.slice().reverse().map(x=>'<p>✦ '+x+'</p>').join('')||'<small>Cari tanda hijau di peta.</small>'):gallery(ends)+'<p>Mulakan prolog untuk mengisi diari.</p>',700,S&&!S.done?'pause':!S?'more':'close')}
+function gallery(ends){return '<div class="info"><h3>Penutup prolog · '+ends.length+'/3</h3>'+[1,2,3].map(i=>'<div>'+(ends.includes(i)?'★ '+endingNames[i]:'☆ &nbsp; Belum ditemui')+'</div>').join('')+'</div>'}
+const contacts=[['Aduan Buli KPM','014-800 9325','Buli sesama murid di sekolah KPM.','tel:0148009325','https://wa.me/60148009325'],['Talian Kasih','15999','24 jam • WhatsApp 019-261 5999','tel:15999','https://wa.me/60192615999'],['Kecemasan','999','Jika ada bahaya segera.','tel:999']]
+const samples=['Cikgu, saya sedang dibuli dan saya takut perkara ini berulang. Boleh saya bercakap dengan cikgu secara peribadi?','Cikgu, saya nampak seorang pelajar dibuli. Saya risau tentang keselamatannya dan takut untuk masuk campur sendiri. Boleh cikgu bantu?']
+function help(){show('help','Kau tidak sendiri','<p>Kau pernah dibuli atau nampak kawan dibuli? Ceritakan pada guru, kaunselor atau orang dewasa yang kau percaya. Kalau orang pertama tak membantu, cari orang lain. <b class="inline">Dibuli bukan salah kau.</b></p>'+[2,0,1].map(i=>{let [t,num,msg,tel,wa]=contacts[i];return '<div class="info"><h3>'+t+' &nbsp;·&nbsp; <span class="select">'+num+'</span></h3><small>'+msg+'</small><div class="row">'+bt('tel'+i,'Telefon')+(wa?bt('wa'+i,'WhatsApp'):'')+bt('copy'+i,'Salin nombor')+(i==0?bt('portal','Portal KPM'):'')+'</div></div>'}).join('')+'<h3>Contoh mesej</h3>'+samples.map((t,i)=>'<div class="info"><p class="select">'+t+'</p>'+bt('sample'+i,'Salin mesej')+'</div>').join('')+'<small>Malaysia · Tatal untuk melihat pilihan. SUARA tidak menghantar aduan atau mesej bagi pihak kau.</small>',780)}
+let external=''
+function externalAsk(id){let n=+id.slice(-1);external=id=='portal'?'https://aduanbuli.moe.gov.my/':contacts[n][id.startsWith('wa')?4:3]
+show('external','Buka di luar permainan?','<p class="select">'+external+'</p><small>Kau sendiri tentukan sama ada nak membuat panggilan atau menghantar mesej dalam aplikasi luar.</small><div class="row">'+bt('go','Buka','play','gold')+bt('help','Batal')+'</div>',600,'help')}
+function copy(txt){if(window.Suara){Suara.copy(txt);toast('Disalin');return}
+const fallback=()=>{let t=document.createElement('textarea');t.value=txt;document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();toast(ok?'Disalin':'Tekan lama pada teks untuk menyalin.')}
+if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast('Disalin')).catch(fallback);else fallback()}
+const DONATION=$('gx').src
+function zoomQR(){
+ pane='qr'
+ pop.innerHTML='<div class="full qrzoom" data-do="donate"><div class="qrfocus"><img alt="QR GXBank" src="'+DONATION+'"></div><div class="right">'+sq('donate','x','Kembali')+'</div></div>'
+}
+function donate(){
+ show('donate','Sumbangan untuk pengembangan game','<div class="donation"><button class="qrbox" data-do="zoomQR"><img class="qr" alt="QR penerimaan GXBank untuk pembangunan SUARA" src="'+DONATION+'"></button><div class="stack"><h3>Terima kasih kerana bermain.</h3><p>Sumbangan sukarela ini membantu PixelKarya membangunkan SUARA. Semua laluan cerita percuma.</p><small>Untuk pemain dewasa. Semak nama penerima dalam aplikasi bank sebelum bayar.</small>'+bt('zoomQR','Besarkan QR','look','gold')+bt('saveqr','Simpan gambar QR','down')+'</div></div>',825)
+}
+function saveQR(){
+ if(window.Suara&&window.Suara.saveQR){Suara.saveQR();return}
+ let a=document.createElement('a');a.href=DONATION;a.download='SUARA-GXBank.png';document.body.append(a);a.click();a.remove()
+}
+
+let rating=[0,0,0],selected='–'
+function feedback(){show('feedback','Nilai alpha','<small>1 = langsung tidak &nbsp; · &nbsp; 5 = sangat</small>'+['Cerita Aiman menarik?','Kawalan mudah digunakan?','Nak main episod seterusnya?'].map((x,j)=>'<div class="spr"><p>'+x+'</p><div class="row rating">'+[1,2,3,4,5].map(n=>bt('rate'+j+n,n,'',rating[j]===n?'teal selected':'')).join('')+'</div></div>').join('')+'<div class="row"><span>Rentak</span>'+['Perlahan','Sesuai','Laju'].map(x=>bt('pace'+x,x,'',selected==x?'teal selected':'')).join('')+'</div>'+bt('result','Sediakan ulasan','chat','gold')+'<small>Tiada maklumat dihantar secara automatik.</small>',795)}
+function result(){if(rating.includes(0)){toast('Pilih skor untuk ketiga-tiga soalan.');return}
+let s=S||get(get('lastSlot','utama'))||get('utama')
+let txt='SUARA α 0.2.0 • '+pads[padId()]+' • Cerita '+rating[0]+'/5 • Kawalan '+rating[1]+'/5 • Nak sambung '+rating[2]+'/5 • Rentak '+selected+(s?' • '+timeStr(s.secs)+' • '+(s.done?'Tamat':'Babak '+(s.ch+1)):'')
+show('result','Ulasan kau','<p class="select">'+txt+'</p>'+bt('copyreview','Salin ulasan','chat','gold')+'<small>Kongsi dengan orang yang beri game ini kepada kau. Boleh tambah cadangan dalam mesej kau sendiri. Terima kasih!</small>',620,'feedback')}
+
+const locations={home:'Rumah',gate:'Pagar sekolah',klass:'4 Amanah',canteen:'Kantin',library:'Pusat sumber',field:'Padang',office:'Bilik kaunseling',night:'Rumah'}
+const chap=()=>chapters[S.ch],task=()=>chap()[4][S.idx],bonus=()=>chap()[5].filter((x,i)=>!S.extras.includes(S.ch+'-'+i)),eventNow=()=>S.side<0?task():chap()[5][S.side],timeStr=s=>Math.floor(s/60)+' min '+String(Math.floor(s%60)).padStart(2,'0')+' s'
+function save(){if(S){put(slot,S);if(get('lastSlot')!==slot)put('lastSlot',slot)}}
+function restart(replay=false){slot=replay?'ulang':'utama'
+S={schema:2,ch:0,idx:0,side:-1,ln:0,phase:'start',secs:0,p:{},log:{},extras:[],found:[],done:false,dir:0};loadScene(true)}
+function resume(k){S=get(k);slot=k=='manual'?'ulang':k;loadScene(false)}
+function loadScene(fresh){
+move=mini=null;resetPad();leave();canvas.style.display='block';$('cover').style.display='none';main.innerHTML='';scene.innerHTML=''
+let [id,when,title,start]=chap();buildMap(id)
+if(fresh){[S.x,S.y]=start;S.dir=2;S.phase='start'}
+if(S.done){endScreen();return}
+if(!fresh){
+ if(S.schema!==2){
+  if(S.phase==='read')S.ln=legacyLine(S.ch,S.idx,S.side,S.ln)
+  S.schema=2
+  if(S.phase==='start')[S.x,S.y]=start
+  if(S.phase==='read'){let o=eventNow();[S.x,S.y]=walkable(o[1]+(o[1]<230?28:-28),o[2]+3)}
+ }
+ ;[S.x,S.y]=walkable(S.x,S.y)
+}
+render(performance.now(),false)
+music(['day','day','day','dark','soft','day','soft','dark'][S.ch])
+if(S.phase=='start'){
+mode='start';save()
+scene.innerHTML='<div class="full trans" data-do="walk"><span class="mono">'+when+' &nbsp; / &nbsp; '+locations[id]+'</span><h1>'+title+'</h1><p>'+(S.ch===0?'Aku Aiman Hakimi, 16 tahun. Hari pertama di sekolah baru. Kali ini aku cuma nak orang kenal aku sebagai budak yang suka melukis.':chapterLead(S))+'</p>'+bt('walk',S.ch?'Teruskan':'Mulakan hari','play','gold')+'</div>'
+if(S.ch==1||S.ch==3)ping('bell')
+}else if(S.phase=='read')read();else walk()
+}
+function walk(){
+ resetPad();S.phase=mode='walk';S.side=-1;S.ln=0;scene.innerHTML='';move=mini=null;let [id,when]=chap()
+ main.innerHTML='<div class="hud"><div class="where"><strong>'+locations[id]+'</strong><span>'+when+'</span></div>'+bt('objective',task()[3],'star','objective')+'</div>'+rightBar()+talkable().map(pin).join('')+controlUI()
+ if(S.ch===1){main.insertAdjacentHTML('beforeend',oyPoster(true));displayPoster()}
+ wirePad();save()}
+function rightBar(){return '<div class="right">'+(mode==='walk'?sq('quick','joy','Kawalan'):'')+sq('journal','book','Diari')+sq('pause','pause','Jeda')+'</div>'}
+
+function trust(p){let sum=0;for(let [k,pts] of Object.entries({peta:[2,1,0],meja:[1,0,0],kantin:[2,2,-2],ruang:[1,1,-1],izin:[1,0,1],video:[1,1,-2]}))sum+=pts[p[k]-1]||0;return sum}
+function value(k){
+let p=S.p
+if(k=='trust')return trust(p)
+if(k=='jujur')return +(p.lapor!==2&&(p.kantin===3||p.video===3))
+if(k=='ending')return (p.kantin===3&&p.lapor===2||p.video===3)?3:trust(p)>=5&&p.akhir!==3&&p.lapor!==2?1:2
+return p[k]||0}
+function parse(line){
+while(line&&line[0]=='~'){let res=line.match(/^~([a-zA-Z]+)([=!+\-])(\d+) (.+)$/);if(!res)throw Error(line)
+let [,key,op,num,rest]=res,k=value(key),n=+num
+if(!(op=='='?k===n:op=='!'?k!==n:op=='+'?k>=n:k<n))return ''
+line=rest}return line}
+function lines(){return eventNow()[4].trim().split('\n')}
+function achievements(s){
+let tests=[['Jurugambar Oyen',s.p.cat,'Jumpa kucing dekat pagar.'],['Pelukis komik',s.p.komik&&!s.p.assistcomic,'Susun komik sendiri.'],['Mata tajam',s.p.izin&&!s.p.assistpairs,'Padankan kad pusat sumber sendiri.'],['Sayap kanan',s.p.gol,'Lengkapkan tiga hantaran.'],['Pemerhati',s.found.length>=8,'Catat lapan penemuan.'],['Hari pertama',s.done,'Tamatkan prolog.']]
+return '<details class="info"><summary>Pencapaian · '+tests.filter(a=>a[1]).length+'/6</summary>'+tests.map(x=>'<div class="sm">'+(x[1]?'★ ':'☆ ')+x[0]+' · '+x[2]+'</div>').join('')+'</details>'
+}
+function inbox(s){return '<details class="info"><summary>Telefon · Mesej dibaca</summary>'+((s.inbox||[]).slice().reverse().map(x=>'<p class="sm"><b class="inline">'+names[x[0]]+'</b> &nbsp; '+x.slice(2)+'</p>').join('')||'<small>Belum ada mesej.</small>')+'</details>'}
+let current,typed=null
+function read(){
+mode='read';S.phase='read';resetPad();mini=null
+let ls=lines(),l=''
+while(S.ln<ls.length&&!(l=parse(ls[S.ln].trim())))S.ln++
+if(!l){complete();return}
+main.innerHTML=rightBar();save()
+if(l[0]=='?'){render(performance.now(),false);let [key,q,...opts]=l.slice(1).split('|');current={key,q,opts};mode='choose'
+scene.innerHTML='<div class="shade"><article class="panel" style="width:735px"><section class="stack choices"><span class="mono">Pilihan Aiman</span><h2>'+q+'</h2>'+opts.map((o,i)=>bt('opt'+(i+1),'<b>0'+(i+1)+'</b> '+o)).join('')+'</section></article></div>';keepPause();return}
+if(l[0]=='@'){startMini(l.slice(1));return}
+let who=l[0],txt=l.slice(2),pic=avatar(who),chat='uqwzvl'.includes(who)
+if(chat){if(!S.inbox)S.inbox=[];if(!S.inbox.includes(l))S.inbox.push(l);ping('sms');save()}else ping('page')
+let disable=prefs.fast||prefs.still
+scene.innerHTML='<button class="talk '+(chat?'chat ':'')+(pic?'hasface':'')+'" data-do="next">'+pic+'<span class="tag">'+names[who]+'</span><span id="words"><span id="done"></span><span style="visibility:hidden" id="remain"></span></span><span class="more">▸</span></button>'
+if(chat){
+ const log=S.inbox,idx=log.lastIndexOf(l),old=log[idx-1]
+ const isChatThread=old&&who===old[0]&&who!=='l'
+ scene.querySelector('.talk').insertAdjacentHTML('afterbegin','<span class="smsbar">'+icon('chat')+(who==='l'?'ARKIB MESEJ':S.ln>=lines().findIndex(x=>x.includes('11.47 malam'))?'11.47 malam':'11.43 malam')+'</span>'+(isChatThread?'<span class="oldMessage">'+old.slice(2)+'</span>':''))
+}
+typed={txt,n:disable?txt.length:0,at:performance.now()};typeText(typed.n)
+}
+function keepPause(){main.innerHTML='';scene.insertAdjacentHTML('beforeend','<div class="right">'+sq('pause','pause','Jeda')+'</div>')}
+function typeText(n){typed.n=Math.min(n,typed.txt.length);$('done').textContent=typed.txt.slice(0,typed.n);$('remain').textContent=typed.txt.slice(typed.n)}
+function next(){if(mode=='read'&&typed.n<typed.txt.length){typeText(typed.txt.length);return}S.ln++;read()}
+function choose(n){let {key,q,opts}=current;if(!opts[n-1])return;S.p[key]=n;S.log[key]={q,ans:opts[n-1].trim(),ch:S.ch};ping('ok');next()}
+function complete(){
+if(S.side>=0){let x=eventNow();S.extras.push(S.ch+'-'+S.side);S.found.push(x[5]);S.p[[['paper','clock'],['cat','board'],['note','d'],['h','receipt'],['noteLib','hours'],['bench','d2'],['card'],['signature']][S.ch][S.side]]=1;walk();toast('✦ Penemuan dicatat dalam diari');ping('ok');return}
+S.idx++;S.ln=0
+if(S.idx<chap()[4].length){walk();return}
+if(S.ch==chapters.length-1){S.idx--;S.done=true;S.end=value('ending');put('ends',[...new Set([...get('ends',[]),S.end])]);save();endScreen();return}
+S.ch++;S.idx=0;loadScene(true)
+}
+function endScreen(){mode='end';music('soft');canvas.style.display='none';$('cover').style.display='block';main.innerHTML='';leave()
+scene.innerHTML='<div class="shade"><article class="panel" style="width:770px"><section class="stack center"><span class="mono">TAMAT PROLOG &nbsp; · &nbsp; '+timeStr(S.secs)+' &nbsp; · &nbsp; Penutup '+S.end+'/3</span><h2>'+endingNames[S.end]+'</h2><p>'+endingLines[S.end]+'</p><small>'+Object.keys(S.log).length+' keputusan &nbsp; · &nbsp; '+S.found.length+' penemuan &nbsp; · &nbsp; Bersambung dalam SUARA</small><div class="info"><h3>“Kau sendiri… okey ke?”</h3><p>'+closingMessage+'</p></div><div class="row" style="justify-content:center">'+bt('help','Kau tidak sendiri','help','teal')+bt('feedback','Nilai alpha','chat','gold')+bt('journal','Diari','book')+bt('home','Menu','home')+'</div></section></article></div>'
+}
+
+function route(tx,ty,spot=null){
+if(mode!='walk'||pane)return
+let path=[],start=Math.round(S.y/4)*120+Math.round(S.x/4),prev=new Int32Array(8200).fill(-1),q=[start],best=start,dist=1e9
+prev[start]=start
+for(let i=0;i<q.length;i++){
+let n=q[i],x=n%120*4,y=Math.floor(n/120)*4,d=Math.hypot(tx-x,ty-y)
+if(d<dist){best=n;dist=d}if(d<=2)break
+for(let step of [1,-1,120,-120,121,-121,119,-119]){let b=n+step;if(prev[b]==-1&&!blocked(b%120*4,Math.floor(b/120)*4)){prev[b]=n;q.push(b)}}}
+for(let b=best;b!=start;b=prev[b])path.push([b%120*4,Math.floor(b/120)*4])
+move={path,spot,tx:best%120*4,ty:Math.floor(best/120)*4}}
+
+function loop(t){requestAnimationFrame(loop)
+let dt=Math.min(.06,(t-lastTick)/1000||0);lastTick=t
+if(!S||pane||document.hidden||mode=='end')return
+S.secs+=dt
+if(mode=='mini'&&mini&&mini.id=='shoot')shootTick(dt)
+if(mode=='read'&&typed&&typed.n<typed.txt.length)typeText(Math.max(typed.n,Math.floor((t-typed.at)/14)))
+let walked=mode=='walk'&&stepMove(dt)
+if((mode=='walk'||mode=='read'||mode=='start')&&t-frame>=(mode==='walk'?16:40)){render(t,walked);frame=t}
+}
+requestAnimationFrame(loop)
+function comicFrame(id){
+let z=g;g=$('c'+id).getContext('2d')
+r(0,0,64,50,'#5b9cb4');r(0,32,64,18,'#7bbe72');for(let j=0;j<4;j++){r(5+j*18,5+j%2*7,9,3,paper)}
+if(id==0){prop('cat',14,39);plank(28,37,30,7);r(31,39,24,2,light)}
+else{box(15,24,36,19,'#cd7147');r(17,26,32,4,wood);r(19,32,28,9,'#ea985c');if(id>=2){prop('cat',28,32);box(33,32,8,6,light);r(35,34,4,2,wood)}
+if(id===3){prop('cat',42,32);r(10,25,5,12,'#e14c4d');r(51,25,5,12,'#e14c4d');line(30,5,30,16,ink);r(31,4,9,6,'#ff5856')}}
+g=z}
+function startMini(id){mode='mini';mini={id,seq:[],ok:[],n:0,tries:0,time:0}
+if(id=='pairs'){let deck=Array.from({length:12},(_,i)=>i%6);for(let i=11;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}mini.deck=deck}
+miniUI()}
+function miniUI(){
+let {id,seq,ok,n,tries,deck,locked}=mini
+let title,body='',last=bt('assist','Bantu saya','','')
+if(id=='photo'){title='11.47 malam  /  Gambar diterima';body='<canvas id="photo" width="576" height="288" style="width:560px;margin:auto"></canvas>';last=bt('minidone','Teruskan','play','gold')}
+if(id=='comic'){title='Kapal Kapten';body='<p>Sentuh gambar mengikut urutan cerita. Mulakan dengan kotak yang belum dilipat.</p><div class="comic">'+[2,0,3,1].map(i=>bt('comic'+i,'<canvas id="c'+i+'" width="64" height="50"></canvas>'+['Kadbod rata','Kotak kosong','Kapten naik','Kawan naik'][i]+(seq.includes(i)?'<span>'+(seq.indexOf(i)+1)+'</span>':''),'',seq.includes(i)?'selected':'')).join('')+'</div><small>'+(tries?'Tip • Bina kotak sebelum Kapten dan kawannya naik.':'Pilih semua empat gambar, kemudian tekan Semak.')+'</small>';last=bt('reset','Susun semula')+bt('review','Semak','check','gold')+last}
+if(id=='pairs'){title='Barang hilang &nbsp; · &nbsp; '+ok.length/2+'/6';body='<p>Balikkan dua kad untuk cari simbol yang sama.</p><div class="pairs">'+deck.map((k,i)=>ok.includes(i)||seq.includes(i)?bt('pair'+i,'',['ball','book','umbrella','pen','key','bag'][k],ok.includes(i)?'match':'gold','Kad '+i):bt('pair'+i,'?')).join('')+'</div><small>'+tries+' percubaan &nbsp; · &nbsp; Tiada had masa</small>'
+if(ok.length==12)last=bt('minidone','Teruskan','play','gold')}
+if(id=='shoot'){title='Latihan bola &nbsp; · &nbsp; '+n+'/3';body='<p>Tekan <b>Hantar</b> bila bola dalam zon kuning. Buat tiga hantaran tepat.</p><div class="pitch"><div class="target" style="left:'+([52,16,65,35][n])+'%"></div><div class="moving" id="runner"><canvas id="bola" width="21" height="21"></canvas></div></div><small id="hit">'+(n==3?'Selesai!':tries?'Teruskan mencuba.':'Ikut rentak bola.')+'</small>'
+last=n===3?bt('minidone','Teruskan','play','gold'):bt('kick','Hantar','ball','gold')+bt('slow',mini.slow?'Kelajuan biasa':'Perlahankan')+last}
+scene.innerHTML='<div class="shade"><article style="width:670px" class="panel"><section class="stack"><h2>'+title+'</h2>'+body+'<div class="row">'+last+'</div></section></article></div>';keepPause()
+if(id=='comic')for(let i=0;i<4;i++)comicFrame(i)
+if(id=='photo'){photo();ping('sms')}
+if(id=='shoot'){let z=g;g=$('bola').getContext('2d');r(7,2,7,1,ink);ball(10,17);g=z;shootTick(0)}
+}
+function shootTick(dt){let m=mini;if(m.n==3)return;m.time+=dt*(m.slow?.5:1);m.pos=50-45*Math.cos(m.time*2.36);$('runner').style.left=m.pos+'%'}
+function miniAction(id){
+let m=mini
+if(id=='assist'||id=='minidone'){if(m.id=='shoot')S.p.gol=+(m.n==3);if(id=='assist')S.p['assist'+m.id]=1;else ping('win');next();return}
+if(id.startsWith('comic')){let i=+id[5];m.seq.includes(i)?m.seq.splice(m.seq.indexOf(i),1):m.seq.push(i);ping('page')}
+else if(id=='reset')m.seq=[]
+else if(id=='review'){if(m.seq.join('')=='0123'){ping('win');next();return}
+m.tries++;ping('bad');toast('Cuba susun semula. Kotak dulu, kemudian kucing.');m.seq=[]}
+else if(id.startsWith('pair')){let i=+id.slice(4)
+if(m.locked||m.seq.includes(i)||m.ok.includes(i))return;m.seq.push(i);ping('page')
+if(m.seq.length==2){m.tries++;if(m.deck[i]==m.deck[m.seq[0]]){m.ok.push(...m.seq);m.seq=[];ping('ok')}else{m.locked=true;setTimeout(()=>{if(mini!==m)return;m.locked=false;m.seq=[];miniUI()},720)}}}
+else if(id=='kick'){if(m.n>=3)return;let match=Math.abs(m.pos-[65,29,78][m.n])<=13.5;m.tries++
+if(match){m.n++;ping('ok');miniUI();$('hit').textContent=m.n==3?'Tiga hantaran tepat!':'Tepat! Sasaran dah beralih.'}else{ping('bad');$('hit').textContent='Tersasar! Cuba lagi atau perlahankan bola.'}return}
+else if(id=='slow')m.slow=!m.slow
+miniUI()}
+function warning(){let repeat=!!get('utama')
+show('warn',repeat?'Main semula':'Budak Baharu','<p>Prolog · ±30 minit. Cerita ini menyentuh ejekan, ugutan dan perpisahan ibu bapa. Bantuan tersedia di menu jeda.</p>'+padChoices()+'<small>'+(durable?repeat?'Hanya slot ulangan akan diganti. Cerita utama kekal.':'Bintang kuning untuk misi cerita. Kanta hijau untuk penemuan sampingan.':'Simpanan sementara sahaja.')+'</small>'+bt(repeat?'startagain':'start','Mulakan prolog','play','gold'),735)}
+
+function recap(k){let s=get(k)
+if(k!=='manual'&&(s.done||!Object.keys(s.log).length))return resume(k)
+show('recap','Sebelum ini dalam SUARA…','<span class="mono">'+chapters[s.ch][2]+' · '+timeStr(s.secs)+'</span>'+Object.values(s.log).slice(-2).map(x=>'<div class="info"><small>'+x.q+'</small>'+x.ans+'</div>').join('')+(k=='manual'?'<small>Memuatkan simpanan manual akan menggantikan slot ulangan.</small>':'')+bt('read'+k,'Sambung cerita','play','gold'))}
+function dispatch(id){
+if(!id)return
+soundStart()
+if(id==='oyen'){showOyen();return}
+if(id==='demoJump'){oyJump();return}
+if(id==='oyenLaunch'&&window.Suara){if(pane==='oyen')Suara.openOyen();return}
+if(id==='saveqr'){saveQR();return}
+if(id==='quick'){quickSettings();return}
+if(/^pad[012]$/.test(id)){
+ prefs.pad=+id[3];apply();const was=pane
+ if(S&&mode==='walk')walk()
+ if(was==='quick')quickSettings();else if(was==='warn')warning();else settings()
+ ping('ok');return
+}
+if(!pane&&mode==='walk'&&(id==='interact'||id.startsWith('pin'))){requestEvent(id==='interact'?focusObject():talkable()[+id.slice(3)]);return}
+if(id=='exitapk'){if(window.Suara)Suara.quit();return}
+if(id=='close'){leave();return}
+if(id=='home'){menu();return}
+if(id=='expand'){try{let p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p.catch(()=>toast('Skrin penuh tidak tersedia'))}catch{toast('Skrin penuh tidak tersedia')}return}
+if(['sound','fast','big','still'].includes(id)){prefs[id]=!prefs[id];apply();if(pane=='settings')settings();else menu();ping('ok');return}
+if(id=='new'||id=='again'){warning();return}
+if(id=='start'||id=='startagain'){restart(id=='startagain');return}
+if(['resume','replay','load'].includes(id)){recap(({resume:'utama',replay:'ulang',load:'manual'})[id]);return}
+if(id.startsWith('read')){resume(id.slice(4));return}
+if(id=='history'||id=='journal'){journal(S||get('utama'));return}
+if(id=='save'){if(get('manual'))show('overwrite','Ganti simpanan manual?','<p>Simpanan automatik kekal dalam slot asal.</p>'+bt('yes','Ganti simpanan','save','gold'),580,'pause');else dispatch('yes');return}
+if(id=='yes'){put('manual',S);toast(durable?'Kemajuan disimpan':'Simpanan sementara sahaja');leave();return}
+if(id=='credits'){show('credits','Kredit & privasi','<h2>SUARA</h2><p>Idea & penerbitan · PixelKarya™<br>Reka bentuk, skrip, pengaturcaraan dan seni dengan bantuan ChatGPT. Muzik asli dijana dalam permainan.</p><p>Semua watak dan sekolah dalam cerita ini rekaan. Maklumat bantuan merujuk saluran rasmi Malaysia.</p><h3>Privasi</h3><p>Kemajuan dan tetapan disimpan pada peranti ini. Ulasan disalin atas pilihan kau. SUARA tidak memerlukan akaun dan tidak menghantar keputusan permainan.</p><p>Demo Lari Oyen! berjalan dalam SUARA tanpa penjejak. Versi Android menyemak sama ada Lari Oyen! dipasang apabila iklan dibuka. Pautan bantuan dan aplikasi lain hanya dibuka apabila kau memilihnya.</p><p>QR sumbangan boleh disimpan sebagai gambar. SUARA tidak mengendalikan transaksi atau meminta butiran perbankan.</p><small>Nunito • SIL Open Font License 1.1<br>© 2026 PixelKarya™ · Dari Malaysia, Untuk Dunia.</small>',670,'more');return}
+if(id=='copyreview'){copy(pop.querySelector('.select').innerText);return}
+if(id.startsWith('copy')){let j=+id[4];copy(contacts[j][1]+(j===1?' / WhatsApp 019-261 5999':''));return}
+if(id.startsWith('sample')){copy(samples[+id[6]]);return}
+if(id.startsWith('tel')||id.startsWith('wa')&&id!='walk'||id=='portal'){externalAsk(id);return}
+if(id=='go'){if(window.Suara)Suara.openContact(external);else window.open(external,'_blank','noopener');help();return}
+if(id.startsWith('rate')){rating[+id[4]]=+id[5];feedback();return}
+if(id.startsWith('pace')){selected=id.slice(4);feedback();return}
+const panels={help,pause,settings,more,episodes,zoomQR,donate,feedback,result}
+if(panels[id]){panels[id]();return}
+if(pane||!S)return
+if(id=='walk'&&mode=='start')walk()
+else if(id=='objective'&&mode=='walk')requestEvent(task())
+else if(id=='next'&&mode=='read')next()
+else if(id.startsWith('opt')&&mode=='choose')choose(+id[3])
+else if(mode=='mini')miniAction(id)
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-do]');if(b)dispatch(b.dataset.do)})
+function androidBack(){if(pane==='qr')donate();else if(pane)leave();else if(mode=='intro')finishIntro();else if(S)pause();else show('quit','Keluar dari SUARA?',bt('exitapk','Keluar','home')+bt('close','Kembali','back'))}
+window.androidBack=androidBack
+addEventListener('keydown',e=>{
+let k=e.key.toLowerCase()
+if(k=='escape'){if(pane=='qr')donate();else if(pane)leave();else if(S)pause();else if(mode=='intro')finishIntro();return}
+if(pane)return
+if(mode=='walk')keys[k]=true
+if((k=='enter'||k==' ')&&!e.repeat){e.preventDefault();soundStart()
+if(mode=='intro')vid.paused?begin():finishIntro()
+else if(mode=='menu')dispatch(get('utama')?'resume':'new')
+else if(mode=='walk')requestEvent(focusObject())
+else if(mode=='start')walk();else if(mode=='read')next();else if(mode=='mini'&&mini.id=='shoot')miniAction('kick')}
+if(mode=='choose'&&/^[123]$/.test(k))choose(+k)
+})
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false)
+addEventListener('blur',()=>keys={})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();keys={};if(ac)ac.suspend()}else if(ac)soundStart()})
+addEventListener('pagehide',save)
+if(window.Suara){setTimeout(()=>{if(!introDone&&vid.paused)finishIntro()},8500);begin()}
+
+
+</script></body></html>
+
+<!--
+Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
